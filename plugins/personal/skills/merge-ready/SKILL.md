@@ -74,9 +74,9 @@ Use the `codex-loop` skill to review the change before you file the PR. This
 request counts as asking to ship, so push once the loop agrees, and add its
 `Reviewed with codex-loop` line to the PR description.
 
-Run the loop again when behavior code changes after its approval, for example
+Run the loop again when behavior code changes after it agrees, for example
 after a fix during babysitting. A timeout, an error, or no reply is not
-approval. If the loop ends stuck or out of budget, the review did not approve.
+agreement. If the loop ends stuck, the review did not agree.
 Report both sides in the handoff. If no route runs Codex, ask the user.
 
 ## Filing the PR
@@ -126,7 +126,7 @@ and mergeability. All of these must be true on the latest commit:
 - Required checks are green.
 - Review bots have finished, and each finding is fixed or dismissed with a
   written reason.
-- The `codex-loop` review approved the current behavior diff.
+- The `codex-loop` review agreed on the current behavior diff.
 - No human review still requests changes.
 - The branch is up to date with the default branch, and GitHub reports it as
   mergeable.

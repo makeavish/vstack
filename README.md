@@ -10,7 +10,7 @@ Personal Codex and Claude Code agent skills for writing, plan review, Codex revi
 | [claude-cli](plugins/personal/skills/claude-cli/SKILL.md) | General-purpose Claude Code CLI runner (`claude`, `claude -p`) — code analysis, refactoring, reviews, automated editing, background agents, and structured output. Covers Fable 5.1, Opus 5.5, Sonnet 5.5, and Haiku 4.5, with provider-specific alias guidance. Defaults to Opus; multiple Fable instances require explicit cost confirmation. |
 | [chatgpt-pro](plugins/personal/skills/chatgpt-pro/SKILL.md) | Consults GPT-6 Pro when requested or proactively for stalled hard problems and consequential reasoning decisions. Works with Codex, Claude Code, and other agents with browser UI tools; preserves practical outputs and cross-agent handoffs. Prefers the user's default browser where ChatGPT is already logged in. |
 | [codex](plugins/personal/skills/codex/SKILL.md) | Runs Codex CLI for code analysis, refactoring, and editing. Choose GPT-6.2 Astra (`gpt-6.2-astra`), GPT-6.1 Sol (`gpt-6.1-sol`), or GPT-6 Luna (`gpt-6-luna`), along with sandbox mode and reasoning effort up to `max` or model-specific `ultra`. |
-| [codex-loop](plugins/personal/skills/codex-loop/SKILL.md) | Reviews a change with Codex in a loop until both agents agree: up to 3 rounds by default, a findings ledger, and the smallest fix for each real finding. Runs through T3 Code delegation or Codex CLI. |
+| [codex-loop](plugins/personal/skills/codex-loop/SKILL.md) | Reviews a change with Codex in a loop until both agents agree: Codex hunts for problems, the agent judges which are real and which matter, up to 3 rounds by default, a findings ledger, and the smallest fix for each real finding. Runs through T3 Code delegation or Codex CLI. |
 | [codex-plan-review](plugins/personal/skills/codex-plan-review/SKILL.md) | Claude sends the current plan to Codex, revises it based on feedback, and resubmits it until Codex approves or reaches 5 rounds. Choose GPT-6.2 Astra, GPT-6.1 Sol, or GPT-6 Luna for the review. |
 | [cursor-cli](plugins/personal/skills/cursor-cli/SKILL.md) | General-purpose Cursor CLI runner (`agent`, `cursor-agent`) — code analysis, reviews, planning, refactoring, and automated editing with account-specific model discovery, ask/plan modes, permissions, structured output, and session resume. Suggests Composer, Muse, and Grok models; defaults to Composer. |
 | [leaving-pr-comments](plugins/personal/skills/leaving-pr-comments/SKILL.md) | Formats comments that an agent posts on GitHub on your behalf: an attribution callout, then a direct reply that leads with the conclusion. |
@@ -20,7 +20,7 @@ Personal Codex and Claude Code agent skills for writing, plan review, Codex revi
 
 ## Installation
 
-Plugin version **1.14.1**.
+Plugin version **1.15.0**.
 
 ### skills.sh
 
