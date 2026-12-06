@@ -9,20 +9,24 @@ This is a workflow for making your code changes more correct before (or
 sometimes after) filing a pull request. tl;dr - use OpenAI's Codex to review
 your code in a loop.
 
-Make the most minimal possible changes to appease the Codex reviewer. Be
-careful of scope creep and don't be scared to push back.
+Codex hunts; you judge. It's a miner that can't tell a rock from a diamond:
+good at digging up candidate problems, bad at knowing which ones matter. Treat
+each finding as a lead to verify. Give its severity labels, verdict, and sense
+of priority no weight. Decide what's real and what matters yourself, then make
+the smallest change that fixes what matters. Watch for scope creep.
 
 ## Budget
 
 - Default: 3 rounds total. Round 1 is full. Later rounds check only
   changed code and open findings.
 - Extend to 5 only for security, permissions, auth, data loss, or
-  state/concurrency, while a blocker or should stays open with evidence. Or when
-  the user asks.
-- Stop early if a round returns only nits. Declined nits and comment,
+  state/concurrency, while a finding you rate blocker or should stays open.
+  Or when the user asks.
+- Stop early if a round turns up nothing you rate above nit. Declined nits and comment,
   doc, or format-only fixes need no new round.
 - One reviewer only. Codex must not start subagents or reviewers.
-- Keep a ledger: id, severity, outcome, usage if returned. Never guess it.
+- Keep a ledger: id, your severity (not Codex's), outcome, usage if
+  returned. Never guess it.
 
 ## 1. Scope
 
@@ -86,8 +90,10 @@ C1 [blocker|should|nit] <file>:<line> <claim>. Fix: <suggestion> (stable ids)
 
 ## 3. Answer findings
 
-Check each finding and severity yourself. Another path, rare case, or
-small cost is a nit, whatever label it came with.
+Verify each finding yourself: read the code, and reproduce it when you can.
+Then rate it with the definitions in the brief. Codex's label, confidence,
+and reasoning about impact count for nothing. Another path, rare case, or
+small cost is a nit.
 
 - Agree: smallest fix. Prefer delete or narrow over new lock, cache,
   helper, or option. Fix the case that happened. Add one focused test
@@ -96,12 +102,14 @@ small cost is a nit, whatever label it came with.
 - Out of scope or nit: decline in one line. List as follow-up.
 
 Update the ledger. Re-run checks and `git diff --shortstat <base>`. If
-review grew the diff, cut first. Do not agree just to end the loop.
+review grew the diff, cut first. Do not agree just to end the loop, and do
+not fix something because Codex repeats it.
 
 ## 4. Next round
 
-Start one only if budget remains and a blocker or should is open, behavior code
-changed, or approval does not cover the current behavior diff. Use a fresh
+Start one only if budget remains and a finding you rate blocker or should is
+open, behavior code changed, or the last round did not cover the current
+behavior diff. Use a fresh
 `delegate_task` in T3 Code, or resume the saved Codex session. Send the round 1
 brief, the ledger (`fixed:` / `disagree:` / `declined:` + evidence), the same
 base diff, and the change since last round. Tell Codex: open ids and changed
@@ -109,18 +117,27 @@ code only. Mark each old id `resolved` or `still open: <reason>`.
 
 ## 5. Stop and ship
 
-Agreed: APPROVE on the current behavior diff, no blocker or should open,
-no concern of your own. Stuck: an item stays disputed after two replies,
-or budget ends. Show both sides in 2-3 lines each. The user decides.
-Budget end is not approval.
+Agreed: the last round covered the current behavior diff, every finding you
+rate blocker or should is fixed, and you have no concern of your own. Codex's
+verdict does not decide this. APPROVE means only that the hunt came up empty;
+CHANGES that rests on findings you declined does not block. A timeout, error,
+or no reply is not a round.
+
+Stuck: after two replies Codex still disputes whether a bug is real and no
+test or code reading settles it, or budget ends with a blocker or should
+open. Show both sides in 2-3 lines each. The user decides. How much a finding
+matters is your call, not a dispute for the user.
 
 Do not push during the loop. Push after agreement only if the user asked
 to push, ship, or update the PR. If you push to a PR, add this line to the
 PR description, before any attribution lines:
 
-`Reviewed with codex-loop: <N> rounds with <model>. Codex verdict: approved`.
+`Reviewed with codex-loop: <N> rounds with <model>. Codex verdict: <verdict>`,
+
+where `<verdict>` is `approved`, or `changes requested; remaining findings
+declined` if Codex's last round asked for changes.
 
 Add `on <effort>` only if verified.
 
-Report: rounds, model, what Codex changed, diff size before/after, fixed and
-declined findings with reasons, usage if exposed (else say not), pushed or not.
+Report: rounds, model, Codex's last verdict, what Codex changed, diff size
+before/after, fixed and declined findings with reasons, usage if exposed (else say not), pushed or not.
