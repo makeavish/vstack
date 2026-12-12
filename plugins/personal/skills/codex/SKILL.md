@@ -6,14 +6,14 @@ description: Use when the user asks to run Codex CLI (codex exec, codex resume),
 # Codex Skill Guide
 
 ## Running a Task
-1. Ask the user (via `AskUserQuestion`) which model to run (`gpt-6.2-astra`, `gpt-6.1-sol`, or `gpt-6-luna`), which reasoning effort to use (`ultra`, `max`, `xhigh`, `high`, `medium`, or `low`), which sandbox mode (`read-only`, `workspace-write`, or `danger-full-access`) to use, and whether to enable fast mode in a **single prompt with four questions**. Keep choices the user already supplied and ask only for missing ones. Default sandbox to `read-only` if the user is unsure. If the user already asked for fast mode, set `CODEX_FAST_MODE=true` without asking again.
-   - Choose `gpt-6.2-astra` for the hardest end-to-end work, `gpt-6.1-sol` for complex coding and reviews, or `gpt-6-luna` for focused, repeatable tasks.
-   - All three support `low`, `medium`, `high`, `xhigh`, and `max`. Codex also offers `ultra` on GPT-6.2 Astra and GPT-6.1 Sol for automatic task delegation to subagents. Max and Ultra availability depends on the client and settings.
+1. Ask the user (via `AskUserQuestion`) which model to run (`gpt-6.3-astra` by default, `gpt-6.1-sol`, or `gpt-6-luna`), which reasoning effort to use (`ultra`, `max`, `xhigh`, `high`, `medium`, or `low`), which sandbox mode (`read-only`, `workspace-write`, or `danger-full-access`) to use, and whether to enable fast mode in a **single prompt with four questions**. Keep choices the user already supplied and ask only for missing ones. Default sandbox to `read-only` if the user is unsure. If the user already asked for fast mode, set `CODEX_FAST_MODE=true` without asking again.
+   - If the user does not choose a model, pass `-m gpt-6.3-astra` for new sessions.
+   - Offer `max` and `ultra` only when the selected model and client support them.
 2. Select the sandbox mode required for the task; default to `--sandbox read-only` unless edits or network access are necessary.
 3. Store the user's fast-mode choice as `CODEX_FAST_MODE`. When it is enabled, add `--enable fast_mode` to every `codex exec` or `codex exec resume` command for this workflow.
 4. Assemble the command with the appropriate options:
    - `-m, --model <MODEL>`
-   - `--config model_reasoning_effort="<ultra|max|xhigh|high|medium|low>"` (`ultra` with `gpt-6.2-astra` or `gpt-6.1-sol` when supported by the target client)
+   - `--config model_reasoning_effort="<ultra|max|xhigh|high|medium|low>"` (`ultra` with `gpt-6.3-astra` or `gpt-6.1-sol` when supported by the target client)
    - `--sandbox <read-only|workspace-write|danger-full-access>`
    - `--enable fast_mode` (optional, when `CODEX_FAST_MODE=true`)
    - `--full-auto`
@@ -35,7 +35,7 @@ Preserve explicitly requested models, including older ones. Availability depends
 - `-o <file>` is also supported by `codex exec resume` in current Codex CLI builds. Use it for follow-up turns when you want reliable capture of a long reply.
 
 ### Fast Mode
-- GPT-6.2 Astra and GPT-6.1 Sol support Fast and offer Ultrafast on eligible plans and workspaces. [OpenAI speed guide](https://learn.chatgpt.com/docs/agent-configuration/speed)
+- Fast and Ultrafast availability depends on the model, plan, and workspace. [OpenAI speed guide](https://learn.chatgpt.com/docs/agent-configuration/speed)
 - Fast mode is a Codex feature flag. Enable it per command with `--enable fast_mode`.
 - For users who want it on by default across sessions, use `codex features enable fast_mode`. To turn it back off, use `codex features disable fast_mode`.
 - Fast mode is separate from model choice and reasoning effort. Treat it as an independent latency preference, not as a substitute for picking a model.
