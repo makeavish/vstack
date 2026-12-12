@@ -23,13 +23,13 @@ When invoked, perform the following iterative review loop:
 
 Use `AskUserQuestion` to ask **all three questions in a single prompt**:
 
-> Which Codex model should I use for this review (`gpt-6.2-astra`, `gpt-6.1-sol`, or `gpt-6-luna`)? What reasoning effort (`ultra`, `max`, `xhigh`, `high`, `medium`, or `low`) should I use? And should I enable Codex fast mode for this review?
+> Which Codex model should I use for this review (`gpt-6.3-astra` by default, `gpt-6.1-sol`, or `gpt-6-luna`)? What reasoning effort (`ultra`, `max`, `xhigh`, `high`, `medium`, or `low`) should I use? And should I enable Codex fast mode for this review?
 
-- Choose `gpt-6.2-astra` for the hardest reviews, `gpt-6.1-sol` for routine reviews, or `gpt-6-luna` for focused, repeatable tasks. All three support `low`, `medium`, `high`, `xhigh`, and `max`. Codex also offers `ultra` on GPT-6.2 Astra and GPT-6.1 Sol for automatic task delegation to subagents. Max and Ultra availability depends on the client and settings.
+- Offer `max` and `ultra` only when the selected model and client support them.
 - Availability depends on the account, provider, and client version. Check supported models and efforts in `/model` in the target CLI and report any mismatch before substituting a model or effort. [OpenAI model guide](https://learn.chatgpt.com/docs/models)
-- GPT-6.2 Astra and GPT-6.1 Sol support Fast and offer Ultrafast on eligible plans and workspaces. Speed and Ultra reasoning are separate controls. [OpenAI speed guide](https://learn.chatgpt.com/docs/agent-configuration/speed)
+- Fast and Ultrafast availability depends on the model, plan, and workspace. Speed and Ultra reasoning are separate controls. [OpenAI speed guide](https://learn.chatgpt.com/docs/agent-configuration/speed)
 
-- If the user already specified a model as an argument, keep it. If the user already explicitly asked for fast mode, set `CODEX_FAST_MODE=true` without asking that part again. If the user specified neither reasoning effort nor fast mode, default to `high` effort and `CODEX_FAST_MODE=false`.
+- Use the user’s requested model. If they do not choose one, set `CODEX_MODEL=gpt-6.3-astra`. If the user already explicitly asked for fast mode, set `CODEX_FAST_MODE=true` without asking that part again. If the user specified neither reasoning effort nor fast mode, default to `high` effort and `CODEX_FAST_MODE=false`.
 - Store the answers as `CODEX_MODEL`, `CODEX_EFFORT`, and `CODEX_FAST_MODE` for use in all subsequent `codex exec` calls.
 - Build `FAST_MODE_FLAG="--enable fast_mode"` when `CODEX_FAST_MODE=true`; otherwise leave it empty.
 
