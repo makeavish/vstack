@@ -166,8 +166,10 @@ Omit an empty group.
   undo it or that it cannot be undone.
 - **Easy to change later:** everything else, one line each.
 
-If the user's instructions list what they treat as hard to undo, use that
-list. If you cannot tell which group fits, use the first and say why.
+If the user's instructions list what they treat as hard to undo, apply that
+list: a choice on it goes in the first group, and an action already taken
+stays in the second. If you cannot tell which group fits, use the first and
+say why.
 
 ## Asking the user
 
