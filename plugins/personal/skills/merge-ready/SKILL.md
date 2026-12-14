@@ -148,8 +148,26 @@ Give one verdict:
 If someone else merged the PR, report that instead.
 
 Report the PR link, the final head SHA, the verdict, your proof, the review
-outcome (model, rounds, declined findings), each decision you made for the
-user, and remaining risks. State that the PR is still open and unmerged.
+outcome (model, rounds, declined findings), your decisions, and remaining
+risks. State that the PR is still open and unmerged.
+
+Sort the decisions you made for the user into these groups, in this order.
+Omit an empty group.
+
+- **Hard to undo once merged:** a choice that is costly to change after it
+  ships, because people, other systems, or stored data start to depend on
+  it. Examples: a public name or default, the shape of stored data, data
+  sent to a third party, a change not marked as breaking. For each, say what
+  you chose, what locks it (the merge, the next release, the first deploy),
+  and what to change before then to choose differently.
+- **Already done outside the PR:** an action that stays done if the PR never
+  merges, such as an issue you edited, a comment you posted, a setting you
+  changed, or money you spent. Say whether the user asked for it, and how to
+  undo it or that it cannot be undone.
+- **Easy to change later:** everything else, one line each.
+
+If the user's instructions list what they treat as hard to undo, use that
+list. If you cannot tell which group fits, use the first and say why.
 
 ## Asking the user
 
