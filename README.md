@@ -1,6 +1,6 @@
 # vstack
 
-Personal Codex and Claude Code agent skills for writing, plan review, Codex review loops, unattended merge-ready pull requests, pull request upkeep, browser-based GPT-6 Pro collaboration, and working with Claude Code CLI, OpenAI Codex CLI, Google Antigravity CLI, and Cursor CLI.
+Personal Codex and Claude Code agent skills for writing, plan review, Codex review loops, unattended merge-ready pull requests, pull request upkeep, and working with Claude Code CLI, OpenAI Codex CLI, Google Antigravity CLI, and Grok Build CLI (formerly Cursor CLI).
 
 ## Available Skills
 
@@ -8,11 +8,10 @@ Personal Codex and Claude Code agent skills for writing, plan review, Codex revi
 |-------|-------------|
 | [antigravity-cli](plugins/personal/skills/antigravity-cli/SKILL.md) | General-purpose Antigravity CLI runner (`agy`, Google's successor to Gemini CLI) — code analysis, refactoring, and automated editing with model/autonomy/sandbox selection. Recommends Gemini 3.8 Flash when available, validates exact model slugs with `agy models`, and supports JSON output on current builds. |
 | [claude-cli](plugins/personal/skills/claude-cli/SKILL.md) | General-purpose Claude Code CLI runner (`claude`, `claude -p`) — code analysis, refactoring, reviews, automated editing, background agents, and structured output. Covers Fable 5.1, Opus 5.5, Sonnet 5.5, and Haiku 4.5, with provider-specific alias guidance. Defaults to Opus; multiple Fable instances require explicit cost confirmation. |
-| [chatgpt-pro](plugins/personal/skills/chatgpt-pro/SKILL.md) | Consults GPT-6 Pro when requested or proactively for stalled hard problems and consequential reasoning decisions. Works with Codex, Claude Code, and other agents with browser UI tools; preserves practical outputs and cross-agent handoffs. Prefers the user's default browser where ChatGPT is already logged in. |
 | [codex](plugins/personal/skills/codex/SKILL.md) | Runs Codex CLI for code analysis, refactoring, and editing. Defaults to GPT-6.3 Astra (`gpt-6.3-astra`). You can choose another model, sandbox mode, reasoning effort, and fast mode. |
 | [codex-loop](plugins/personal/skills/codex-loop/SKILL.md) | Reviews a change with Codex in a loop until both agents agree: Codex hunts for problems, the agent judges which are real and which matter, up to 3 rounds by default, a findings ledger, and the smallest fix for each real finding. Runs through T3 Code delegation or Codex CLI. |
 | [codex-plan-review](plugins/personal/skills/codex-plan-review/SKILL.md) | Claude sends the current plan to Codex, revises it based on feedback, and resubmits it until Codex approves or reaches 5 rounds. Defaults to GPT-6.3 Astra unless you specify another model. |
-| [cursor-cli](plugins/personal/skills/cursor-cli/SKILL.md) | General-purpose Cursor CLI runner (`agent`, `cursor-agent`) — code analysis, reviews, planning, refactoring, and automated editing with account-specific model discovery, ask/plan modes, permissions, structured output, and session resume. Suggests Composer, Muse, and Grok models; defaults to Composer. |
+| [grok-build](plugins/personal/skills/grok-build/SKILL.md) | General-purpose Grok Build CLI runner (`grok`, `grok -p`; formerly Cursor CLI) — code analysis, reviews, planning, refactoring, and automated editing with account-specific model discovery, read-only sandboxing, permissions, structured output, and session resume. Suggests Composer, Muse, and Grok models; defaults to Composer. Covers upgrading from the legacy Cursor CLI. |
 | [leaving-pr-comments](plugins/personal/skills/leaving-pr-comments/SKILL.md) | Formats comments that an agent posts on GitHub on your behalf: an attribution callout, then a direct reply that leads with the conclusion. |
 | [merge-ready](plugins/personal/skills/merge-ready/SKILL.md) | Takes a change to a pull request with nobody watching: proves it, reviews it with `codex-loop`, files the PR, and babysits CI and review bots. Stops when the PR is ready for you to merge and never merges it. The handoff sorts the decisions it made for you by how hard they are to undo. |
 | [modernize](plugins/personal/skills/modernize/SKILL.md) | Brings an old PR up to date and decides whether it should still exist: recommends modernize, rework, or close, then rebases and pushes only when the PR still belongs. |
@@ -20,7 +19,7 @@ Personal Codex and Claude Code agent skills for writing, plan review, Codex revi
 
 ## Installation
 
-Plugin version **1.16.0**.
+Plugin version **1.17.0**.
 
 ### skills.sh
 
@@ -35,11 +34,10 @@ Install individual skills:
 ```sh
 npx skills add makeavish/vstack --skill antigravity-cli
 npx skills add makeavish/vstack --skill claude-cli
-npx skills add makeavish/vstack --skill chatgpt-pro
 npx skills add makeavish/vstack --skill codex
 npx skills add makeavish/vstack --skill codex-loop
 npx skills add makeavish/vstack --skill codex-plan-review
-npx skills add makeavish/vstack --skill cursor-cli
+npx skills add makeavish/vstack --skill grok-build
 npx skills add makeavish/vstack --skill leaving-pr-comments
 npx skills add makeavish/vstack --skill merge-ready
 npx skills add makeavish/vstack --skill modernize
@@ -71,12 +69,6 @@ codex plugin marketplace add makeavish/vstack
 codex plugin add personal@makeavish-skills
 ```
 
-### ChatGPT Pro requirements and continuity
-
-The concise, agent-neutral `chatgpt-pro` skill requires browser UI tools, an authenticated ChatGPT session with GPT-6 Pro, and an authorized writable artifact location. Codex, Claude Code, and other hosts use their own available computer-use or browser tools. A host without those capabilities can prepare a blocked handoff but cannot consult Pro. Install or load the skill in each host that should use it; automatic discovery depends on that host's skill support.
-
-For difficult work, the skill calls for a focused Pro consultation after local investigation identifies a concrete reasoning gap. Routine tasks and user requests to avoid external consultation stay local. Sessions normally save results and restart context under `.agents/pro-sessions/<session-id>/HANDOFF.md`. For a read-only repository, use an authorized durable directory outside it; if none is available, ask for one before browser actions or writes. A handoff can target any agent with access to the workspace and artifacts.
-
 ## IDs
 
 - **Claude Marketplace ID**: `makeavish-skills`
@@ -104,26 +96,13 @@ For difficult work, the skill calls for a focused Pro consultation after local i
 │           │   └── SKILL.md
 │           ├── claude-cli/
 │           │   └── SKILL.md
-│           ├── chatgpt-pro/
-│           │   ├── assets/
-│           │   │   └── session-handoff-template.md
-│           │   ├── evals/
-│           │   │   ├── files/
-│           │   │   │   ├── api-design-HANDOFF.md
-│           │   │   │   ├── auth-review-HANDOFF.md
-│           │   │   │   ├── auth-review-browser-mock.md
-│           │   │   │   ├── incident-context.md
-│           │   │   │   └── rollout.md
-│           │   │   ├── evals.json
-│           │   │   └── trigger-evals.json
-│           │   └── SKILL.md
 │           ├── codex/
 │           │   └── SKILL.md
 │           ├── codex-loop/
 │           │   └── SKILL.md
 │           ├── codex-plan-review/
 │           │   └── SKILL.md
-│           ├── cursor-cli/
+│           ├── grok-build/
 │           │   └── SKILL.md
 │           ├── leaving-pr-comments/
 │           │   └── SKILL.md
