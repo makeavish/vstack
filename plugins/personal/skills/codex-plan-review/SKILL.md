@@ -1,7 +1,6 @@
 ---
 name: codex-plan-review
 description: Send the current implementation plan to OpenAI Codex CLI for iterative review. Use when the user wants a Codex second opinion on a plan, architecture, or implementation approach. Do not use this for code diff review or file-change review. Claude and Codex go back-and-forth until Codex approves the plan.
-user_invocable: true
 ---
 
 # Codex Plan Review (Iterative)
