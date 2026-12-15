@@ -1,5 +1,5 @@
 ---
-name: grok-build
+name: grok-build-cli
 description: Use when the user asks to run Grok Build's terminal agent (`grok`, `grok -p`) or the Cursor CLI it replaced (`agent`, `cursor-agent`), wants a Grok Build peer session, or asks that agent to analyze code, review changes, plan, refactor, or edit files. Does not apply to generic agents, the Grok Build desktop app, or the Grok web app builder.
 ---
 

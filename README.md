@@ -11,7 +11,7 @@ Personal Codex and Claude Code agent skills for writing, plan review, Codex revi
 | [codex](plugins/personal/skills/codex/SKILL.md) | Runs Codex CLI for code analysis, refactoring, and editing. Defaults to GPT-6.3 Astra (`gpt-6.3-astra`). You can choose another model, sandbox mode, reasoning effort, and fast mode. |
 | [codex-loop](plugins/personal/skills/codex-loop/SKILL.md) | Reviews a change with Codex in a loop until both agents agree: Codex hunts for problems, the agent judges which are real and which matter, up to 3 rounds by default, a findings ledger, and the smallest fix for each real finding. Runs through T3 Code delegation or Codex CLI. |
 | [codex-plan-review](plugins/personal/skills/codex-plan-review/SKILL.md) | Claude sends the current plan to Codex, revises it based on feedback, and resubmits it until Codex approves or reaches 5 rounds. Defaults to GPT-6.3 Astra unless you specify another model. |
-| [grok-build](plugins/personal/skills/grok-build/SKILL.md) | General-purpose Grok Build CLI runner (`grok`, `grok -p`; formerly Cursor CLI) — code analysis, reviews, planning, refactoring, and automated editing with account-specific model discovery, read-only sandboxing, permissions, structured output, and session resume. Suggests Composer, Muse, and Grok models; defaults to Composer. Covers upgrading from the legacy Cursor CLI. |
+| [grok-build-cli](plugins/personal/skills/grok-build-cli/SKILL.md) | General-purpose Grok Build CLI runner (`grok`, `grok -p`; formerly Cursor CLI) — code analysis, reviews, planning, refactoring, and automated editing with account-specific model discovery, read-only sandboxing, permissions, structured output, and session resume. Suggests Composer, Muse, and Grok models; defaults to Composer. Covers upgrading from the legacy Cursor CLI. |
 | [leaving-pr-comments](plugins/personal/skills/leaving-pr-comments/SKILL.md) | Formats comments that an agent posts on GitHub on your behalf: an attribution callout, then a direct reply that leads with the conclusion. |
 | [merge-ready](plugins/personal/skills/merge-ready/SKILL.md) | Takes a change to a pull request with nobody watching: proves it, reviews it with `codex-loop`, files the PR, and babysits CI and review bots. Stops when the PR is ready for you to merge and never merges it. The handoff sorts the decisions it made for you by how hard they are to undo. |
 | [modernize](plugins/personal/skills/modernize/SKILL.md) | Brings an old PR up to date and decides whether it should still exist: recommends modernize, rework, or close, then rebases and pushes only when the PR still belongs. |
@@ -37,7 +37,7 @@ npx skills add makeavish/vstack --skill claude-cli
 npx skills add makeavish/vstack --skill codex
 npx skills add makeavish/vstack --skill codex-loop
 npx skills add makeavish/vstack --skill codex-plan-review
-npx skills add makeavish/vstack --skill grok-build
+npx skills add makeavish/vstack --skill grok-build-cli
 npx skills add makeavish/vstack --skill leaving-pr-comments
 npx skills add makeavish/vstack --skill merge-ready
 npx skills add makeavish/vstack --skill modernize
@@ -102,7 +102,7 @@ codex plugin add personal@makeavish-skills
 │           │   └── SKILL.md
 │           ├── codex-plan-review/
 │           │   └── SKILL.md
-│           ├── grok-build/
+│           ├── grok-build-cli/
 │           │   └── SKILL.md
 │           ├── leaving-pr-comments/
 │           │   └── SKILL.md
