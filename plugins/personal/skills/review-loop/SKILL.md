@@ -43,8 +43,9 @@ change and each route lists its own models, so resolve the model from the
 harness or CLI list. Do not hardcode a model ID. Record provider, model, and
 effort only if exposed.
 
-The reviewer's vendor receives the diff and the code it reads. If the user's
-instructions limit which vendors may see the repo, pick only from those.
+The reviewer's lab, and the provider that serves it, receive the diff and
+the code it reads. If the user's instructions limit which vendors may see
+the repo, pick only a model and route within that limit.
 
 If you cannot reach a reviewer from another lab, report the blocker. Do not
 fall back to a model from your own lab.
