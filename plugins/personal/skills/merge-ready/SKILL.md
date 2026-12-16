@@ -21,8 +21,9 @@ assume this autonomy.
   ask-first or leave-it-to-the-user rules in project files for this task,
   including rules for browser automation, computer use, simulators, running
   the app or a dev server, and screenshots. Rules that name the correct
-  command, fixture, or check still apply. A harness or system approval prompt
-  still applies.
+  command, fixture, or check still apply, and so does the repo's bar for
+  which tests to keep in CI. A harness or system approval prompt still
+  applies.
 
 It does not grant:
 
@@ -59,8 +60,12 @@ reproduction, a screenshot. Use the most direct proof the change allows:
 - Reproduce the original failure, apply the fix, then watch the same
   reproduction pass.
 - Run the checks that the repo's CI runs (typecheck, lint, tests).
-- Add one focused test that fails without the fix, when the behavior has none
-  and the repo has a test setup.
+- Proof is not automatically a permanent CI test. A temporary test that fails
+  before the fix and passes after is valid proof; delete it before committing
+  unless it clears the repo's testing bar (or, if the repo has none, guards a
+  realistic user-facing regression that types, lint, and existing tests miss).
+  Record ephemeral proof in the PR's Verification note (`Tests kept: none` is
+  fine).
 - For UI and runtime behavior, run the app and look at the change. Green
   mocked tests do not prove that the user experience works.
 
@@ -70,14 +75,15 @@ change, ask the user.
 
 ## Review
 
-Use the `codex-loop` skill to review the change before you file the PR. This
+Use the `review-loop` skill to review the change before you file the PR. This
 request counts as asking to ship, so push once the loop agrees, and add its
-`Reviewed with codex-loop` line to the PR description.
+`Reviewed with review-loop` line to the PR description.
 
 Run the loop again when behavior code changes after it agrees, for example
 after a fix during babysitting. A timeout, an error, or no reply is not
 agreement. If the loop ends stuck, the review did not agree.
-Report both sides in the handoff. If no route runs Codex, ask the user.
+Report both sides in the handoff. If the loop cannot reach a reviewer from
+another lab, ask the user.
 
 ## Filing the PR
 
@@ -86,8 +92,9 @@ Report both sides in the handoff. If no route runs Codex, ask the user.
 - Follow the repo's title conventions; look at recently merged PRs. Say why
   the change matters, not which mechanism changed.
 - Open the description with the problem in plain words, then the solution.
-  Do not lead with an inventory of changes. Add one short line that says how
-  you proved the change.
+  Do not lead with an inventory of changes. Include a brief Verification note
+  showing how you proved the change (`Tests kept: none` is fine when no
+  permanent test cleared the bar).
 - Check the title, description, and attachments for secrets and private
   details.
 - Open a real PR, not a draft, so review bots run.
@@ -110,9 +117,12 @@ failures. Tell repository failures apart from infrastructure flakes. When you
 dismiss a finding, reply with a written reason, then resolve the thread after
 the reply is posted.
 
-Keep the PR at the size the goal needs. Decline unneeded tests, guards for
-edge cases that do not matter, and small performance costs, and list them as
-follow-ups. If another PR makes this one obsolete, stop and ask the user.
+Keep the PR at the size the goal needs. Prove each fix before you push it,
+and commit a new test only if it clears the repo's testing bar; do not add a
+test by default for every review-round fix. Decline unneeded tests, guards
+for edge cases that do not matter, and small performance costs, citing the
+repo's testing bar when you decline a test ask, and list them as follow-ups.
+If another PR makes this one obsolete, stop and ask the user.
 
 Use the `leaving-pr-comments` skill for every comment you post on the user's
 behalf.
@@ -126,7 +136,7 @@ and mergeability. All of these must be true on the latest commit:
 - Required checks are green.
 - Review bots have finished, and each finding is fixed or dismissed with a
   written reason.
-- The `codex-loop` review agreed on the current behavior diff.
+- The `review-loop` review agreed on the current behavior diff.
 - No human review still requests changes.
 - The branch is up to date with the default branch, and GitHub reports it as
   mergeable.
