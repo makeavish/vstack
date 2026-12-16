@@ -27,9 +27,10 @@ serve models from several labs, so go by the model.
 Take your own model and its lab from what the harness reports. Do not guess.
 Then pick the reviewer in this order:
 
-1. A model the user names in the request. Use it even if it is from your own
-   lab, and say so in the report. "codex loop" is this skill's old name and
-   does not name a reviewer.
+1. A model the user names as the reviewer. Use it even if it is from your
+   own lab, and say so in the report. Naming the model that does the work
+   does not name a reviewer, and neither does "codex loop", this skill's old
+   name.
 2. The order of labs or models in the user's instruction files, skipping your
    own lab.
 3. The first lab you can reach that is not your own: OpenAI, Anthropic,
@@ -100,8 +101,9 @@ from the matching skill:
 - Google: `antigravity-cli` (`agy --sandbox -p`)
 - xAI: `grok-build-cli` (`grok --sandbox read-only -p`)
 
-Skip that skill's setup questions; the choices above answer them. Save the
-session ID and resume that session for later rounds.
+Skip that skill's setup and follow-up questions; the choices above and this
+loop answer them. Save the session ID and resume that session for later
+rounds.
 
 A lab is reachable when one of these routes can run its model now. A missing
 CLI, a disabled provider, or a failed sign-in means it is not: move to the
