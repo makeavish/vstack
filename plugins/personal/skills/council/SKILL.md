@@ -23,20 +23,21 @@ new ideas, skip fixes to code being replaced.
 
 ## Members
 
-Seat one model from each of three different labs, none of them your own. A
-lab is the company that trained a model: OpenAI for GPT, Anthropic for
-Claude, Google for Gemini, xAI for Grok. It is not the harness, CLI, or
-provider that serves the model. One provider can serve models from several
-labs, so go by the model. Take your own model and its lab from what the
-harness reports. Do not guess.
+Seat one model from each of three different labs, none of them your own,
+unless the user's request names the members. A lab is the company that
+trained a model: OpenAI for GPT, Anthropic for Claude, Google for Gemini,
+xAI for Grok. It is not the harness, CLI, or provider that serves the model.
+One provider can serve models from several labs, so go by the model. Take
+your own model and its lab from what the harness reports. Do not guess.
 
-If the user names council members, in the request or in their instruction
-files, use those, even one from your own lab, and say so in the report.
-Naming the model that does the work does not name a member. Otherwise use
-each lab's flagship model at high reasoning effort. Examples when this was
-written: GPT Astra, Claude Opus, Gemini Neon, Grok. Names change and each
-route lists its own models, so resolve them from the harness or CLI list. Do
-not hardcode a model ID.
+Members the user names in the request sit first, even one from your own
+lab; say so in the report. Naming the model that does the work does not name
+a member. Members named in the user's instruction files sit next, skipping
+any from your own lab. Fill each seat still open with the flagship model of
+a lab that is not yours and not already seated, at high reasoning effort.
+Examples when this was written: GPT Astra, Claude Opus, Gemini Neon, Grok.
+Names change and each route lists its own models, so resolve them from the
+harness or CLI list. Do not hardcode a model ID.
 
 Each member's lab, and the provider that serves it, receive the work it
 reviews. If the user's instructions limit which vendors may see the repo,
@@ -50,9 +51,9 @@ with their read-only review commands: `codex` for OpenAI, `claude-cli` for
 Anthropic, `antigravity-cli` for Google, `grok-build-cli` for xAI. Skip
 those skills' setup and follow-up questions; the choices above answer them.
 
-If you cannot reach three labs other than your own, or a named member is
-unavailable, report it and ask how to proceed instead of substituting. Never
-fill a seat from your own lab or with a second model from the same lab.
+If you cannot seat three this way, or a named member is unavailable, report
+it and ask how to proceed instead of substituting. Never fill an open seat
+from your own lab or with a second model from a lab already seated.
 
 ## Rounds
 
@@ -66,7 +67,7 @@ the diff.
 
 Do not wait idle. When a result arrives, check its findings against the code
 at once and decide what to fix while the other delegates run. Do not edit
-files while a delegate still reviews the same checkout. If the user's
+files while a blocking delegate still reviews the same checkout. If the user's
 instructions mark a delegate as non-blocking, do not wait for it; treat a
 late result as feedback and do not record its score. A timeout, an error, or
 no reply is not a review.
@@ -106,8 +107,9 @@ ship, or update the PR.
 Summarize the useful findings, the disagreements, what you fixed and what
 you declined with reasons, and recommended next steps.
 
-If the work ends in a pull request, put the results in the PR description.
-Put this section at the end, before any attribution lines:
+If the work ends in a pull request and the changes the council reviewed are
+on the PR head, put the results in the PR description. Put this section at
+the end, before any attribution lines:
 
 ```markdown
 ## Council review
@@ -123,4 +125,5 @@ Rounds: 2
 
 If a delegate gives no score, write `no score`. Do not invent one.
 If the PR is open, edit the description. Do not post a comment for this.
-If there is no PR, put the same results in the final reply only.
+If there is no PR, or it does not have the reviewed changes, put the same
+results in the final reply only.
