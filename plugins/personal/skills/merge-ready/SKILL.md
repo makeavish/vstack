@@ -98,6 +98,8 @@ another lab, ask the user.
 - Check the title, description, and attachments for secrets and private
   details.
 - Open a real PR, not a draft, so review bots run.
+- Follow "PR artifacts" in the `file-pr` skill for evidence that benefits from
+  a separate report.
 
 ## Babysitting
 
@@ -123,6 +125,9 @@ test by default for every review-round fix. Decline unneeded tests, guards
 for edge cases that do not matter, and small performance costs, citing the
 repo's testing bar when you decline a test ask, and list them as follow-ups.
 If another PR makes this one obsolete, stop and ask the user.
+
+When a later push has fresh evidence for an existing PR artifact, republish
+it under the same name for the commit you checked.
 
 Use the `leaving-pr-comments` skill for every comment you post on the user's
 behalf.

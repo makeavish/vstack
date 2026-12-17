@@ -10,7 +10,7 @@ Personal Codex and Claude Code agent skills for writing, cross-lab review loops 
 | [claude-cli](plugins/personal/skills/claude-cli/SKILL.md) | General-purpose Claude Code CLI runner (`claude`, `claude -p`) — code analysis, refactoring, reviews, automated editing, background agents, and structured output. Covers Fable 5.1, Opus 5.5, Sonnet 5.5, and Haiku 4.5, with provider-specific alias guidance. Defaults to Opus; multiple Fable instances require explicit cost confirmation. |
 | [codex](plugins/personal/skills/codex/SKILL.md) | Runs Codex CLI for code analysis, refactoring, and editing. Defaults to GPT-6.3 Astra (`gpt-6.3-astra`). You can choose another model, sandbox mode, reasoning effort, and fast mode. |
 | [council](plugins/personal/skills/council/SKILL.md) | Reviews code, designs, documents, or ideas with three models from three other AI labs. The agent checks disputed claims against evidence and explains each round’s changes, declined suggestions, and open questions. Uses the `review-loop` budget. Only code reviews get scores out of 10. Runs only on request because each round pays for three flagship models and sends the work to three vendors. |
-| [file-pr](plugins/personal/skills/file-pr/SKILL.md) | Files a short pull request that leads with the problem, not an inventory of changes: a title that says why the change matters, a Verification section, and a closing line that names the model and harness. Falls back to the REST API when GitHub's GraphQL rate limit is used up. |
+| [file-pr](plugins/personal/skills/file-pr/SKILL.md) | Files a short PR that leads with the problem, summarizes verification, and credits the model and harness. Publishes visual diffs, performance reports, and code tours as commit-linked [GitHub PR artifacts](https://docs.github.com/en/pull-requests/reference/pull-request-artifacts) in Markdown or interactive HTML. Can update an artifact on an existing PR. Falls back to REST when GitHub's GraphQL rate limit is exhausted. |
 | [grok-build-cli](plugins/personal/skills/grok-build-cli/SKILL.md) | General-purpose Grok Build CLI runner (`grok`, `grok -p`; formerly Cursor CLI) — code analysis, reviews, planning, refactoring, and automated editing with account-specific model discovery, read-only sandboxing, permissions, structured output, and session resume. Suggests Composer, Muse, and Grok models; defaults to Composer. Covers upgrading from the legacy Cursor CLI. |
 | [leaving-pr-comments](plugins/personal/skills/leaving-pr-comments/SKILL.md) | Formats comments that an agent posts on GitHub on your behalf: an attribution callout, then a direct reply that leads with the conclusion. |
 | [merge-ready](plugins/personal/skills/merge-ready/SKILL.md) | Takes a change to a pull request with nobody watching: proves it, reviews it with `review-loop`, files the PR, and babysits CI and review bots. Proof does not have to become a permanent test: a throwaway test is deleted unless it clears the repo's testing bar. Stops when the PR is ready for you to merge and never merges it. The handoff sorts the decisions it made for you by how hard they are to undo. |
@@ -20,7 +20,7 @@ Personal Codex and Claude Code agent skills for writing, cross-lab review loops 
 
 ## Installation
 
-Plugin version **1.19.0**.
+Plugin version **1.20.0**.
 
 ### skills.sh
 
@@ -46,7 +46,7 @@ npx skills add makeavish/vstack --skill review-loop
 npx skills add makeavish/vstack --skill writing
 ```
 
-Some skills call others. When installing individually, install the ones they need too: `merge-ready` uses `review-loop` and `leaving-pr-comments`, `council` uses `review-loop`, and `file-pr` and `modernize` use `leaving-pr-comments`. Outside T3 Code, `review-loop` and `council` use the CLI skills for their reviewers: `codex`, `claude-cli`, `antigravity-cli`, and `grok-build-cli`.
+When installing individual skills, include their dependencies. `merge-ready` uses `review-loop`, `file-pr`, and `leaving-pr-comments`. `council` uses `review-loop`. Both `file-pr` and `modernize` use `leaving-pr-comments`. Outside T3 Code, `review-loop` and `council` use the CLI skills for their reviewers (`codex`, `claude-cli`, `antigravity-cli`, and `grok-build-cli`).
 
 ### Claude Code
 
@@ -70,6 +70,10 @@ Add this repository as a Codex plugin marketplace, then install the plugin:
 codex plugin marketplace add makeavish/vstack
 codex plugin add personal@makeavish-skills
 ```
+
+### GitHub PR artifacts (optional)
+
+To see the Artifacts tab during the public preview, enable **Pull Request Artifacts** in GitHub's **Feature preview** menu. `file-pr` and `merge-ready` can publish reports through `gh api` or a GitHub MCP server with `pull_request_artifacts` enabled. For Markdown reports with screenshots or videos, install [GitHub's CLI extension](https://github.com/github/gh-pr-artifact) with `gh extension install github/gh-pr-artifact`.
 
 ## IDs
 
