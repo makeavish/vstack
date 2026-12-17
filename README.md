@@ -1,6 +1,6 @@
 # vstack
 
-Personal Codex and Claude Code agent skills for writing, plan review, cross-lab review loops and three-lab council reviews, filing concise pull requests, unattended merge-ready pull requests, pull request upkeep, and working with Claude Code CLI, OpenAI Codex CLI, Google Antigravity CLI, and Grok Build CLI (formerly Cursor CLI).
+Personal Codex and Claude Code agent skills for writing, cross-lab review loops and three-lab council reviews, filing concise pull requests, unattended merge-ready pull requests, pull request upkeep, and working with Claude Code CLI, OpenAI Codex CLI, Google Antigravity CLI, and Grok Build CLI (formerly Cursor CLI).
 
 ## Available Skills
 
@@ -9,7 +9,6 @@ Personal Codex and Claude Code agent skills for writing, plan review, cross-lab 
 | [antigravity-cli](plugins/personal/skills/antigravity-cli/SKILL.md) | General-purpose Antigravity CLI runner (`agy`, Google's successor to Gemini CLI) — code analysis, refactoring, and automated editing with model/autonomy/sandbox selection. Recommends Gemini 3.8 Flash when available, validates exact model slugs with `agy models`, and supports JSON output on current builds. |
 | [claude-cli](plugins/personal/skills/claude-cli/SKILL.md) | General-purpose Claude Code CLI runner (`claude`, `claude -p`) — code analysis, refactoring, reviews, automated editing, background agents, and structured output. Covers Fable 5.1, Opus 5.5, Sonnet 5.5, and Haiku 4.5, with provider-specific alias guidance. Defaults to Opus; multiple Fable instances require explicit cost confirmation. |
 | [codex](plugins/personal/skills/codex/SKILL.md) | Runs Codex CLI for code analysis, refactoring, and editing. Defaults to GPT-6.3 Astra (`gpt-6.3-astra`). You can choose another model, sandbox mode, reasoning effort, and fast mode. |
-| [codex-plan-review](plugins/personal/skills/codex-plan-review/SKILL.md) | Claude sends the current plan to Codex, revises it based on feedback, and resubmits it until Codex approves or reaches 5 rounds. Defaults to GPT-6.3 Astra unless you specify another model. |
 | [council](plugins/personal/skills/council/SKILL.md) | Reviews code, designs, documents, or ideas with three models from three other AI labs. The agent checks disputed claims against evidence and explains each round’s changes, declined suggestions, and open questions. Uses the `review-loop` budget. Only code reviews get scores out of 10. Runs only on request because each round pays for three flagship models and sends the work to three vendors. |
 | [file-pr](plugins/personal/skills/file-pr/SKILL.md) | Files a short pull request that leads with the problem, not an inventory of changes: a title that says why the change matters, a Verification section, and a closing line that names the model and harness. Falls back to the REST API when GitHub's GraphQL rate limit is used up. |
 | [grok-build-cli](plugins/personal/skills/grok-build-cli/SKILL.md) | General-purpose Grok Build CLI runner (`grok`, `grok -p`; formerly Cursor CLI) — code analysis, reviews, planning, refactoring, and automated editing with account-specific model discovery, read-only sandboxing, permissions, structured output, and session resume. Suggests Composer, Muse, and Grok models; defaults to Composer. Covers upgrading from the legacy Cursor CLI. |
@@ -37,7 +36,6 @@ Install individual skills:
 npx skills add makeavish/vstack --skill antigravity-cli
 npx skills add makeavish/vstack --skill claude-cli
 npx skills add makeavish/vstack --skill codex
-npx skills add makeavish/vstack --skill codex-plan-review
 npx skills add makeavish/vstack --skill council
 npx skills add makeavish/vstack --skill file-pr
 npx skills add makeavish/vstack --skill grok-build-cli
@@ -101,8 +99,6 @@ codex plugin add personal@makeavish-skills
 │           ├── claude-cli/
 │           │   └── SKILL.md
 │           ├── codex/
-│           │   └── SKILL.md
-│           ├── codex-plan-review/
 │           │   └── SKILL.md
 │           ├── council/
 │           │   └── SKILL.md
