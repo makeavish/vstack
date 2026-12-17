@@ -1,6 +1,6 @@
 {
   "name": "personal",
-  "version": "1.18.0",
+  "version": "1.19.0",
   "description": "Personal writing and agent-collaboration skills for Codex",
   "author": {
     "name": "makeavish",
@@ -23,7 +23,6 @@
     "category": "Productivity",
     "capabilities": [
       "Code analysis",
-      "Plan review",
       "Prose drafting and revision",
       "Refactoring",
       "Automated editing",
@@ -36,7 +35,6 @@
     "websiteURL": "https://github.com/makeavish/vstack",
     "defaultPrompt": [
       "Rewrite this draft for clarity while preserving my voice.",
-      "Use Codex CLI to review this implementation plan.",
       "Run a second-opinion code analysis with Claude Code CLI.",
       "Choose the right coding-agent CLI for this task.",
       "Take this change to a merge-ready PR and stop before merging."
