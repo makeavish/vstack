@@ -1,20 +1,20 @@
 ---
 name: council
-description: Get review or feedback from three models from three different AI labs at once. Use when the user says "council".
+description: Get independent feedback on code, designs, documents, or ideas from three AI labs. Use only when the user asks for "council".
 ---
 
 # Council
 
-Bring in three delegates to help with the user's request, usually for review
-or feedback. Use it only when the user asks for it: every round pays for
-three flagship models and sends the work to three vendors.
+Run only on request. Infer what to review from context, whether a proposal,
+a debugging hypothesis, or a diff. If unclear, ask before sharing anything.
+Each round pays for three flagship models and sends the work to three vendors.
 
 The delegates hunt; you judge, as in the `review-loop` skill. Treat each
 finding as a lead to verify. Give their severity labels, verdicts, scores,
 and sense of priority no weight, and do not count agreement between
 delegates as evidence. Decide what's real and what matters yourself.
 
-## Before an audit
+## Before a code audit
 
 Address outstanding PR comments, fix known issues, and run relevant checks.
 Give council the updated implementation; do not defer known fixes until
@@ -40,7 +40,7 @@ Names change and each route lists its own models, so resolve them from the
 harness or CLI list. Do not hardcode a model ID.
 
 Each member's lab, and the provider that serves it, receive the work it
-reviews. If the user's instructions limit which vendors may see the repo,
+reviews. If the user's instructions limit which vendors may see the work,
 pick only models and routes within that limit.
 
 In T3 Code, use `orchestrator_capabilities` to resolve the models, then
@@ -57,20 +57,28 @@ from your own lab or with a second model from a lab already seated.
 
 ## Rounds
 
-Give each delegate the request and relevant context. For review or feedback,
-keep their work read-only: they must not edit, commit, push, comment on PRs,
-or start subagents. For a code review, send the brief from `review-loop` and
-ask each delegate for a score out of 10. Tell them not to deduct points for
-missing permanent tests on narrow fixes, UI polish, or exotic edges when you
-provide verification proof, and to flag low-value or redundant new tests in
-the diff.
+Give each delegate the request, constraints, and relevant context for an
+independent, read-only review. No edits, commits, pushes, PR comments, or
+subagents. Include this prompt.
 
-Do not wait idle. When a result arrives, check its findings against the code
-at once and decide what to fix while the other delegates run. Do not edit
-files while a blocking delegate still reviews the same checkout. If the user's
-instructions mark a delegate as non-blocking, do not wait for it; treat a
-late result as feedback and do not record its score. A timeout, an error, or
-no reply is not a review.
+> Does this solve the right problem and meet the requirements? Which
+> assumptions might fail? What's missing or risky, including security and
+> privacy? Would a simpler approach or doing nothing work better? Cite evidence.
+
+For code reviews, also send the `review-loop` brief and request a score out
+of 10. With verification proof, delegates should not deduct points for missing
+permanent tests on narrow fixes, UI polish, or exotic edges. Ask them to
+flag low-value or redundant new tests in the diff.
+
+Verify each finding as it arrives. Check version-sensitive claims against
+official docs or the changelog for the version in use. In the same round,
+challenge disputed facts with evidence and ask the delegate to defend or
+revise the claim.
+
+Do not edit files while a blocking delegate reviews the same checkout.
+If the user marks a delegate as non-blocking, do not wait for it. Treat a
+late result as feedback and omit its score. A timeout, an error, or no
+reply is not a review.
 
 Count each full review pass as one round. A fresh review after fixes starts
 a new round with the same members. Use the budget from `review-loop`: 3
@@ -78,23 +86,26 @@ rounds, or 5 for security, permissions, auth, data loss, or
 state/concurrency while a finding you rate blocker or should stays open, or
 when the user asks.
 
-Answer findings as `review-loop` does: verify each one yourself, rate it
-yourself, make the smallest fix for what you rate blocker or should, and
-decline the rest in one line. Keep one ledger, prefix each id with its
-delegate, and merge findings that describe the same problem.
+Rate findings yourself as in `review-loop`. Preserve the user's requirements.
+Make the smallest in-scope fix for each blocker or should and decline the
+rest in one line each. Keep one ledger, prefix ids with the delegate's name,
+and merge duplicates.
+
+After each round, briefly tell the user what you changed or declined,
+why, and what's open. If another round runs, send reviewers that summary
+and the updated work. Reopen settled findings only with new evidence.
 
 ## When to stop
 
-Stop when the last round covered the current behavior diff, every finding
-you rate blocker or should is fixed, and you have no concern of your own.
+Stop when the last round covered the current work (the behavior diff for
+code), every blocker or should is fixed, and you have no concern of your own.
 The delegates' verdicts and scores do not decide this. A score is an
 opinion: report it, never chase it. Never add tests or extract helpers
 solely to satisfy optional nits or to raise a score.
 
-If a delegate still disputes whether a bug is real after two replies and no
-test or code reading settles it, or the budget ends with a blocker or should
-open, show both sides in 2-3 lines each. The user decides. How much a
-finding matters is your call, not a dispute for the user.
+If evidence cannot settle a factual dispute after two replies, or the
+budget ends with a blocker or should open, show both sides in 2-3 lines
+each. The user decides. How much a finding matters is your call.
 
 Do not let repeated reviews result in scope creep. It is your job to fight
 to keep scope limited.
@@ -107,9 +118,8 @@ ship, or update the PR.
 Summarize the useful findings, the disagreements, what you fixed and what
 you declined with reasons, and recommended next steps.
 
-If the work ends in a pull request and the changes the council reviewed are
-on the PR head, put the results in the PR description. Put this section at
-the end, before any attribution lines:
+For code reviews only, include the score table. If the reviewed changes
+are on the PR head, put it at the end of the PR description before attribution.
 
 ```markdown
 ## Council review
