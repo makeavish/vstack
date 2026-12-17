@@ -1,9 +1,12 @@
 ---
 name: file-pr
-description: File a concise pull request. Use when the user asks to file, open, or create a PR.
+description: File a concise pull request with supporting evidence. Use when the user asks to file, open, or create a PR, or to publish or update a GitHub PR artifact.
 ---
 
 # File PR
+
+For an artifact-only request, go straight to "PR artifacts" on the specified
+PR. Leave its title, description, and comments alone.
 
 Before filing, check whether a PR for this branch already exists. Review the
 diff locally against the base branch (usually `origin/main`) to make sure its
@@ -56,3 +59,47 @@ because the GraphQL rate limit is used up, open it through REST with
 
 Do not post a follow-up PR comment unless it serves the user's request. When a
 comment is needed, use the `leaving-pr-comments` skill.
+
+## PR artifacts
+
+Once the PR exists, use its **Artifacts** tab for evidence worth inspecting
+separately, such as a visual diff, a benchmark comparison, or a code tour.
+If a command and its result tell the whole story, keep them in Verification
+unless the user asked for an artifact.
+
+Check the report source and attachments for secrets and private details.
+Publish only material intended for the PR's audience. Pin each version to the
+full SHA you actually checked. Reuse the same name and type to update your
+report in place. Rerun the check before associating it with a newer commit.
+
+Use GitHub MCP's `pull_request_artifact_write` with `method=publish`, `name`,
+`body`, `commit_oid`, and `type`. Use `generic` for Markdown and `embedded_html`
+for self-contained interactive HTML. If the tool is missing, use the
+[REST API](https://docs.github.com/en/rest/pulls/artifacts) with the PR's
+base repository (`owner/repo`) and number.
+
+```sh
+gh api --method PUT "repos/$repo/pulls/$pr/artifacts/render-time" \
+  -f type=generic -f commit_oid="$sha" -F body=@report.md
+```
+
+For screenshots or video, publish with the
+[gh-pr-artifact extension](https://github.com/github/gh-pr-artifact).
+Reference each file in Markdown (e.g. `![Before](before.png)`) and pass
+`--attach` for each one.
+
+```sh
+gh pr-artifact publish "$pr_url" --name ui-diff --commit "$sha" \
+  --body-file report.md --attach before.png --attach after.png
+```
+
+Read back the artifact by its PR-scoped `number` with
+`pull_request_artifact_read` (`method=get`) or REST. Verify the commit,
+content, and attachments. For an artifact-only request, return the link
+directly. Otherwise edit the latest PR description to add
+`<pr-url>/artifacts/<number>` beside the result in Verification. If GraphQL
+is rate-limited, send the full updated description with
+`gh api --method PATCH "repos/$repo/pulls/$pr" -F body=@description.md`.
+
+If publishing fails, tell the user why and keep the proof inline when filing.
+For a requested report, provide the local file if upload fails.
