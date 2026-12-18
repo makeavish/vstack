@@ -1,7 +1,7 @@
 {
   "name": "personal",
-  "version": "1.20.0",
-  "description": "Personal writing and agent-collaboration skills for Codex",
+  "version": "1.21.0",
+  "description": "Personal research, writing, and agent collaboration skills for Codex",
   "author": {
     "name": "makeavish",
     "url": "https://github.com/makeavish"
@@ -17,12 +17,13 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Makeavish Skills",
-    "shortDescription": "Write polished prose, coordinate agent peers, and review, ship, and maintain PRs.",
-    "longDescription": "Skills for drafting and revising human-facing prose, coordinating Codex CLI, Claude Code CLI, Antigravity CLI, and Grok Build CLI for analysis, reviews, refactoring, and automated editing, taking a change unattended to a proven, reviewed pull request that is ready for you to merge, filing concise pull requests that lead with the problem, reviewing a change in a loop with a model from another AI lab until both agents agree, getting a council review from three labs at once, bringing old pull requests up to date, and formatting agent-authored PR comments.",
+    "shortDescription": "Research public discussions, write, coordinate agents, and review and ship PRs.",
+    "longDescription": "Skills for researching public discussions and video transcripts with free sources before using Aside, drafting and revising human-facing prose, coordinating Codex CLI, Claude Code CLI, Antigravity CLI, and Grok Build CLI for analysis, reviews, refactoring, and automated editing, taking a change unattended to a proven, reviewed pull request that is ready for you to merge, filing concise pull requests that lead with the problem, reviewing a change in a loop with a model from another AI lab until both agents agree, getting a council review from three labs at once, bringing old pull requests up to date, and formatting agent-authored PR comments.",
     "developerName": "makeavish",
     "category": "Productivity",
     "capabilities": [
       "Code analysis",
+      "Public discussion research",
       "Prose drafting and revision",
       "Refactoring",
       "Automated editing",

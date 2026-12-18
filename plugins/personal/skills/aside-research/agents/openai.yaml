@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aside Research"
+  short_description: "Use free public research tools first and Aside last"
+  default_prompt: "Use $aside-research to find recent OpenTelemetry discussions on Reddit and Hacker News, cite the original posts and describe which replies you could read."

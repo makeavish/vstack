@@ -1,12 +1,13 @@
 # vstack
 
-Personal Codex and Claude Code agent skills for writing, cross-lab review loops and three-lab council reviews, filing concise pull requests, unattended merge-ready pull requests, pull request upkeep, and working with Claude Code CLI, OpenAI Codex CLI, Google Antigravity CLI, and Grok Build CLI (formerly Cursor CLI).
+Personal Codex and Claude Code agent skills for researching public discussions, writing, cross-lab review loops and three-lab council reviews, filing concise pull requests, unattended merge-ready pull requests, pull request upkeep, and working with Claude Code CLI, OpenAI Codex CLI, Google Antigravity CLI, and Grok Build CLI (formerly Cursor CLI).
 
 ## Available Skills
 
 | Skill | Description |
 |-------|-------------|
 | [antigravity-cli](plugins/personal/skills/antigravity-cli/SKILL.md) | General-purpose Antigravity CLI runner (`agy`, Google's successor to Gemini CLI) — code analysis, refactoring, and automated editing with model/autonomy/sandbox selection. Recommends Gemini 3.8 Flash when available, validates exact model slugs with `agy models`, and supports JSON output on current builds. |
+| [aside-research](plugins/personal/skills/aside-research/SKILL.md) | Finds public posts, compares comment samples, and reads video transcripts across nine sites. Uses free public sources and Codex Search first. A signed-in Aside read requires a separate decision and stops on access or quota errors. |
 | [claude-cli](plugins/personal/skills/claude-cli/SKILL.md) | General-purpose Claude Code CLI runner (`claude`, `claude -p`) — code analysis, refactoring, reviews, automated editing, background agents, and structured output. Covers Fable 5.1, Opus 5.5, Sonnet 5.5, and Haiku 4.5, with provider-specific alias guidance. Defaults to Opus; multiple Fable instances require explicit cost confirmation. |
 | [codex](plugins/personal/skills/codex/SKILL.md) | Runs Codex CLI for code analysis, refactoring, and editing. Defaults to GPT-6.3 Astra (`gpt-6.3-astra`). You can choose another model, sandbox mode, reasoning effort, and fast mode. |
 | [council](plugins/personal/skills/council/SKILL.md) | Reviews code, designs, documents, or ideas with three models from three other AI labs. The agent checks disputed claims against evidence and explains each round’s changes, declined suggestions, and open questions. Uses the `review-loop` budget. Only code reviews get scores out of 10. Runs only on request because each round pays for three flagship models and sends the work to three vendors. |
@@ -20,7 +21,7 @@ Personal Codex and Claude Code agent skills for writing, cross-lab review loops 
 
 ## Installation
 
-Plugin version **1.20.0**.
+Plugin version **1.21.0**.
 
 ### skills.sh
 
@@ -34,6 +35,7 @@ Install individual skills:
 
 ```sh
 npx skills add makeavish/vstack --skill antigravity-cli
+npx skills add makeavish/vstack --skill aside-research
 npx skills add makeavish/vstack --skill claude-cli
 npx skills add makeavish/vstack --skill codex
 npx skills add makeavish/vstack --skill council
@@ -71,6 +73,22 @@ codex plugin marketplace add makeavish/vstack
 codex plugin add personal@makeavish-skills
 ```
 
+### Aside Research
+
+The [research helper](plugins/personal/skills/aside-research/scripts/research.mjs) runs on Node.js 22+ with no npm dependencies. Public providers receive the search terms or public link or ID. Keep private material out of these requests.
+
+- Keyless lookups work without Aside. When native web search is unavailable, the optional Codex CLI bridge uses an existing ChatGPT allowance for cached searches.
+- Monid requires explicit selection and an existing key. It stores inputs and results in run history. The helper checks for a free price and sets `maxCost: 0`.
+- Only the [last-resort browser route](plugins/personal/skills/aside-research/references/aside.md) needs the local Aside CLI and browser. A failed public lookup cannot launch it automatically.
+
+See [source selection and examples](plugins/personal/skills/aside-research/references/sources.md). To preview a route locally without contacting a provider, run this from the repository root.
+
+```sh
+node plugins/personal/skills/aside-research/scripts/research.mjs <<'JSON'
+{"action":"comments","url":"https://news.ycombinator.com/item?id=47603657","dryRun":true}
+JSON
+```
+
 ### GitHub PR artifacts (optional)
 
 To see the Artifacts tab during the public preview, enable **Pull Request Artifacts** in GitHub's **Feature preview** menu. `file-pr` and `merge-ready` can publish reports through `gh api` or a GitHub MCP server with `pull_request_artifacts` enabled. For Markdown reports with screenshots or videos, install [GitHub's CLI extension](https://github.com/github/gh-pr-artifact) with `gh extension install github/gh-pr-artifact`.
@@ -99,6 +117,12 @@ To see the Artifacts tab during the public preview, enable **Pull Request Artifa
 │       │   └── plugin.json
 │       └── skills/
 │           ├── antigravity-cli/
+│           │   └── SKILL.md
+│           ├── aside-research/
+│           │   ├── agents/
+│           │   ├── references/
+│           │   ├── scripts/
+│           │   ├── tests/
 │           │   └── SKILL.md
 │           ├── claude-cli/
 │           │   └── SKILL.md
