@@ -99,7 +99,7 @@ export function parseCodex(req, stdout) {
 }
 
 export function codexSearch(req, spawn=spawnSync) {
-  if (process.env.ASIDE_RESEARCH_CODEX_CHILD) return {status:'recursive_lookup'};
+  if (process.env.VSTACK_RESEARCH_CODEX_CHILD) return {status:'recursive_lookup'};
   const auth = codexStatus(spawn);
   if (auth !== 'chatgpt') return {status:auth};
   const cwd = mkdtempSync(join(tmpdir(),'public-codex-'));
@@ -114,7 +114,7 @@ export function codexSearch(req, spawn=spawnSync) {
       '-c','model_reasoning_effort="low"','-c','check_for_update_on_startup=false',
       ...disabled.flatMap(name=>['--disable',name]),'-'];
     const r = spawn('codex',args,{...opts(),cwd,input:instructions(req),timeout:90000,maxBuffer:5_000_000,
-      env:{...env(),ASIDE_RESEARCH_CODEX_CHILD:'1'}});
+      env:{...env(),VSTACK_RESEARCH_CODEX_CHILD:'1'}});
     if (r.error?.code === 'ETIMEDOUT') return {status:'timeout'};
     if (r.error || r.status !== 0) return {status:'codex_error'};
     try { return parseCodex(req,r.stdout); } catch { return {status:'unreadable_response'}; }
