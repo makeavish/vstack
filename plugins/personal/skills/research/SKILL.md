@@ -1,17 +1,19 @@
 ---
-name: aside-research
-description: Research public posts, comments, threads, job listings and video transcripts on X/Twitter, Reddit, LinkedIn, YouTube, TikTok, Hacker News, Bluesky, mastodon.social and Stack Overflow. Use for social research, comparing public discussion, Codex Search on these sites, or Agent Reach-style lookups. Prefer free public sources and use local Aside only as a last resort. Excludes publishing, messaging, account management and browser QA.
+name: research
+description: Research a topic on the web, verify claims against original sources, or compare public discussions. Use for web research, posts, comments, job listings, and video transcripts. Includes readers for X/Twitter, Reddit, LinkedIn, YouTube, TikTok, Hacker News, Bluesky, mastodon.social, and Stack Overflow. Prefer free public sources and Codex Search. Use Aside only as a last resort. Excludes publishing, messaging, account management, and browser QA.
 ---
 
-# Aside Research
+# Research
 
 Answer the user's question with direct evidence and the least exposure of their accounts. Honor any narrower source, privacy, date or budget constraint. Keep single-link requests on that item.
 
 ## Choose the shortest route
 
+For general web research, use a suitable free, read-only connector or native web search. Trace claims to original sources, check dates, and cite the relevant pages. The bundled helper accepts only the nine sites in [public routes and examples](references/sources.md). Use the steps below for those sites.
+
 1. Identify what is needed. Finding a discussion, reading its original post, sampling replies and checking a transcript are separate operations. Use a suitable existing read-only, no-cost MCP or public API first when it covers the operation. The bundled reader already calls the free MCP endpoints directly. Avoid duplicate calls.
 2. **Use Codex Search for Reddit, when the user requests Codex, and for public discovery or verification when a site reader leaves a material gap.** Invoke the host's native web search if available. Constrain it to the relevant site and original URL or public topic. If unavailable, run the helper with `"provider":"codex"` for `search`, `read` or `comments`. Reddit chooses it automatically. Do not run both for the same question. Use a dedicated caption reader for transcript text.
-3. Otherwise run the helper below with the provider omitted. It chooses by site and action. Prefer the original public API for exact IDs, Parallel for X discussions, Exa for LinkedIn, CommentShark for YouTube comments, and Algolia for Hacker News discussions. See [public routes and examples](references/sources.md) for the other sources, limits, comparisons and optional Monid.
+3. Otherwise run the helper below with the provider omitted. It chooses by site and action. Prefer the original public API for exact IDs, Parallel for X discussions, Exa for LinkedIn, CommentShark for YouTube comments, and Algolia for Hacker News discussions. The route guide covers alternatives, limits, comparisons, and optional Monid.
 4. If evidence is thin, check one targeted alternative or original public permalink within scope. For contested claims, look for a primary source that might contradict the finding. Stop once the question is answered. **Aside is a separate last resort**, never an automatic fallback.
 
 ## Run the helper

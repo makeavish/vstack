@@ -1,0 +1,4 @@
+interface:
+  display_name: "Research"
+  short_description: "Check web sources, discussions, and video transcripts"
+  default_prompt: "Use $research to find recent OpenTelemetry discussions on Reddit and Hacker News, cite the original posts and describe which replies you could read."
