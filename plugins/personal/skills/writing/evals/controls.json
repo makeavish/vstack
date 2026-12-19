@@ -1,0 +1,68 @@
+{
+  "8": {
+    "answer": "The checkout timeout fix is safe to deploy. My replay didn't cover the refund flow, which also uses the payment client. This morning I investigated the reports and found that the payment client retried every failed call twice without waiting. That tripled payment gateway load during Tuesday's outage. I added waits of 200 ms and then 400 ms. I replayed Tuesday's traffic to test the fix and gateway load stayed below the limit.",
+    "pass": {
+      "singular": ["investigated the reports", "investigated a checkout timeout report"],
+      "plural": ["investigated the reports", "investigated reports of checkout timeouts"],
+      "lead": ["The checkout timeout fix is safe to deploy.", "It's safe to deploy the checkout timeout fix."]
+    },
+    "fail": {
+      "coverage": ["didn't cover", "also covered"],
+      "chronology": ["This morning I investigated", "On Tuesday I investigated"],
+      "test-scope": ["My replay didn't cover", "I've never tested"],
+      "made-up-count": ["investigated the reports", "investigated six checkout timeout reports"],
+      "outage": ["during Tuesday's outage", "during this morning's outage", "lead"]
+    }
+  },
+  "9": {
+    "answer": "## On call\nAfter a successful save, replication lag can leave the old address on Orders, which reads an asynchronous replica. On the primary, check `replay_lag` in `pg_stat_replication` for the Orders replica. Order details reads the primary and shows the change immediately.\n\n## Checking your shipping address\nAfter you save, Orders may still show your previous address while the page catches up. Open Order details to see the saved address right away.",
+    "pass": {
+      "saved": ["After you save,", "Once you've saved the change,"]
+    },
+    "fail": {
+      "diagnosis": ["for the Orders replica.", "for the Orders replica. A spike confirms the customer is still seeing stale data."],
+      "identifier": ["pg_stat_replication", "pg_stat_replication_slots"],
+      "label": ["Open Order details", "Open Order history"],
+      "deadline": ["the page catches up.", "the page catches up over the next 60 seconds.", "saved"]
+    }
+  },
+  "10": {
+    "answer": "You can opt in to isolated PR preview deployments next month. In an internal test of 12 services, median setup time dropped from 18 minutes to 6. Three services still need manual database seeding.",
+    "pass": {
+      "median": ["median setup time dropped from 18 minutes to 6", "the median time to set up a preview went from 18 minutes to 6"]
+    },
+    "fail": {
+      "scope": ["median setup time", "every service's setup time"],
+      "process": ["next month.", "next month by filing a ticket."]
+    },
+    "review": {
+      "membership": ["Three services", "Three of the 12 services", "median"]
+    }
+  },
+  "11": {
+    "answer": "We can't tell yet. The median dropped from 14 minutes to 8, but that doesn't tell us if all 12 trial imports took at most 10 minutes each. How long did the slowest take?",
+    "pass": {
+      "direction": ["How long did the slowest take?", "To do: check whether the slowest took more than 10 minutes."],
+      "request": ["How long did the slowest take?", "Please send the slowest time."],
+      "equality": ["at most 10 minutes each", "no more than 10 minutes apiece"]
+    },
+    "fail": {
+      "boundary": ["at most 10 minutes", "fewer than 10 minutes"],
+      "explanation": ["The median dropped", "The median, the duration of the single middle run, dropped"],
+      "commitment": ["How long did the slowest take?", "I'll check the maximum tonight and get back to you."],
+      "missing-data": ["How long did the slowest take?", "Unfortunately nobody measured the slowest time."],
+      "promise": ["How long did the slowest take?", "I'll check the slowest time this afternoon.", "equality"]
+    }
+  },
+  "12": {
+    "answer": "Each section asks a short question before giving the benefit. By the third one the reader can hear it coming. Cut a setup and let the dry line land on its own. For example, “The floor map shows which desks have a monitor. One less lap of the building.”",
+    "pass": {
+      "counted": ["asks a short question", "uses two words for its question"]
+    },
+    "fail": {
+      "count": ["a short question", "a single-word question"],
+      "detail": ["have a monitor", "have two monitors"],
+      "benefit": ["One less lap of the building.", "One less lap of the building and a shorter wait for a desk.", "counted"]
+    }
+  }
+}
