@@ -64,7 +64,7 @@ def require(condition, message):
 def cases(root):
     db = {str(e["id"]): e for e in read(DB)["evals"]}
     batch = {}
-    for folder in sorted((root / "answers").glob("*/")):
+    for folder in sorted(p for p in (root / "answers").glob("*") if p.is_dir()):
         require(folder.name in db, f"Unknown eval ID: {folder.name}")
         answers = {p.stem: p.read_text(encoding="utf8").strip() for p in sorted(folder.glob("*.md"))}
         require(answers and all(answers.values()), f"{folder}: missing or empty answers")
