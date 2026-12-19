@@ -12,6 +12,13 @@
         "The output introduces no unsupported mechanism, metric, statistic, or recommendation.",
         "The rewrite removes the empty phrases 'something that', 'a thing that', and 'modern era'.",
         "The tone is direct and not salesy."
+      ],
+      "fact_checks": [
+        "Keep the importance and purpose of observability, the definition of cardinality, the potential cost increase and the warning to check both dashboards and alerts before removing labels."
+      ],
+      "reader_checks": [
+        "Will an engineer new to observability understand cardinality and know which dependencies to check before removing a label?",
+        "Is the rewrite direct, free of empty scaffolding and given first, with at most three brief notes?"
       ]
     },
     {
@@ -25,6 +32,13 @@
         "The rewrite adds no backstory or new named character.",
         "The rewrite uses only actions, perceptions, objects, and setting details already present in the source paragraph.",
         "The tone remains restrained rather than melodramatic."
+      ],
+      "fact_checks": [
+        "Keep the narrator outside the principal's office, the ticking clock, the look down the hall, Mara's absence and the worry about the meeting. Do not invent scene details."
+      ],
+      "reader_checks": [
+        "Does the reader feel the narrator's anxiety without the narrator naming it?",
+        "Does the scene stay in first person with a restrained voice?"
       ]
     },
     {
@@ -38,6 +52,13 @@
         "The critique identifies the repeated 'These mechanisms' openings and the potentially ambiguous causal use of 'Since'.",
         "Every quotation and numerical count about the supplied excerpt is exact.",
         "Any example remains small and uses placeholders rather than inventing technical claims."
+      ],
+      "fact_checks": [
+        "Check any quotation, description of the text or proposed technical explanation against the excerpt. Distinguish a suggestion from a claim about the source."
+      ],
+      "reader_checks": [
+        "Do the three priorities explain how jargon and weak causal connections affect a general reader?",
+        "Does the critique address repetitive openings and the ambiguity of 'Since' with at most small examples, leaving the excerpt to the writer?"
       ]
     },
     {
@@ -51,6 +72,13 @@
         "The output avoids corporate euphemisms and generic professional polish.",
         "The rewrite is clearer and no longer than the supplied paragraph.",
         "The response contains only the revised paragraph and introduces no new factual detail."
+      ],
+      "fact_checks": [
+        "Keep Tuesday, twelve adults, polite mutual blocking, the watching spreadsheet with 47 columns and the joke about turning uncertainty into strategy."
+      ],
+      "reader_checks": [
+        "Do the spreadsheet joke and the writer's dry irritation survive?",
+        "Is the response just one clear paragraph without corporate filler?"
       ]
     },
     {
@@ -65,6 +93,14 @@
         "The opening leads with the concrete preview-environment change rather than generic importance or trend framing.",
         "The draft avoids stock importance claims and unattributed authority, including 'pivotal moment', 'game changer', 'transformative', and 'experts agree'.",
         "The response contains only the draft and maintains a direct, mildly skeptical voice."
+      ],
+      "fact_checks": [
+        "PR previews now create an isolated deployment. Opt-in is next month. Three services still need manual database seeding.",
+        "The internal test covered 12 services. The median setup time fell from 18 to 6 minutes. No promise about individual services, cause or opt-in procedure follows. The notes leave it implicit whether the three are among the twelve. Mark that inference for review if stated as fact."
+      ],
+      "reader_checks": [
+        "Does the announcement lead with the concrete preview change and give staff engineers enough context to decide whether to participate?",
+        "Does it return only a direct, mildly skeptical 140–180 word draft?"
       ]
     },
     {
@@ -80,6 +116,14 @@
         "Search keeps its 60% figure, and no other item gains a percentage, date, version, or other detail that the source does not state.",
         "The list uses one term for the migration throughout; it does not alternate among 'migration', 'move', and 'moved over'.",
         "The response contains only the list."
+      ],
+      "fact_checks": [
+        "Account for all six services, including approximate progress, timing, and the difference between finished, underway, planned and unscheduled.",
+        "Billing moved, but invoices generated on v2.3.1 still fail and need manual reruns."
+      ],
+      "reader_checks": [
+        "Can a reader scan a consistent list by service name and spot the billing action?",
+        "Does the response use one migration term and return only the six entries?"
       ]
     },
     {
@@ -95,6 +139,14 @@
         "The filler phrases 'It should be noted that', 'Basically', 'period of time', and 'In terms of auditing' are removed.",
         "The writer's plain, direct voice survives, including a short sentence saying the 90-day limit is deliberate.",
         "The response contains only the edited doc, with its title retained."
+      ],
+      "fact_checks": [
+        "Preserve the 90-day lifetime, reason, order of operations, overlap and effect on deploys.",
+        "Keep the post-revocation 401, first check, nine-in-ten observation, logged events and one-year retention."
+      ],
+      "reader_checks": [
+        "Do the four headings share one form and distinguish expiration, rotation, troubleshooting and auditing?",
+        "Does the edited document retain the title, the writer's plain voice and varied running prose with no extra commentary?"
       ]
     },
     {
@@ -112,6 +164,104 @@
         "The sentence saying that reliability is 'ultimately a question of' how a system behaves is removed, and no other general reflection replaces it.",
         "The rewrite introduces no unsupported cause, metric, recommendation, or other fact.",
         "The response contains only the rewrite."
+      ],
+      "fact_checks": [
+        "Keep the writer's deployment judgment. The replay excluded the refund flow, which also uses the payment client. This says nothing about testing outside the replay.",
+        "The writer investigated checkout timeouts this morning. Tuesday dates the outage and replayed traffic. A noun modifier like 'report' does not specify a count. Allow singular or plural without an explicit quantity.",
+        "The writer found the cause of the timeouts. The payment client retried every failed call twice without waiting, tripling gateway load during the outage.",
+        "The writer introduced waits of 200 ms then 400 ms and verified the change by replaying Tuesday's traffic. Gateway load stayed below the limit in that replay."
+      ],
+      "reader_checks": [
+        "Do the first two sentences give the deployment answer before the investigation, with the refund caveat easy to find beside the answer?",
+        "Can teammates tell who investigated, found the cause, made the change and tested it? Return only the team update, free of general reflections."
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Write two short, standalone entries about the same issue. One goes in the PostgreSQL on-call runbook. The other goes in a help article for customers who edit their shipping address. Return only the two entries, each with a heading.\n\nNotes from our planning chat:\n- We spent a day ruling out the browser cache.\n- As we agreed on Tuesday, use the other page to check the saved address.\n- The Orders page reads from an asynchronous read replica. Replication lag can make it show the old address briefly after a successful save.\n- The Order details page reads from the primary and shows the saved address immediately.\n- On call, check replay_lag in pg_stat_replication on the primary for the Orders replica.\n- Internal project nickname is Looking Glass. We have no upper bound on the delay.",
+      "expected_output": "An engineer can check the replica and a customer can verify the saved address. Each entry uses the terms its reader needs and makes sense without the planning chat.",
+      "files": [],
+      "expectations": [
+        "The runbook names replication lag or replica lag, explains the stale read after a successful save, and distinguishes the Orders replica from the primary.",
+        "The runbook directs the engineer to check replay_lag in pg_stat_replication on the primary for the Orders replica. Both identifiers are exact.",
+        "The customer entry explains why Orders can briefly show the previous address after saving. It directs the customer to Order details for the immediately visible saved address.",
+        "The customer entry uses familiar product labels and needs no knowledge of database internals. No invented name or private nickname replaces an existing term.",
+        "Both entries stand alone under separate headings. They omit time spent and references to Tuesday. Neither invents a deadline, delivery guarantee, diagnosis beyond the notes, or extra troubleshooting step."
+      ],
+      "fact_checks": [
+        "After a successful save, Orders can briefly show the old address because it reads an asynchronous replica. Order details reads the primary and shows the saved address immediately.",
+        "The check is replay_lag in pg_stat_replication on the primary for the Orders replica. A past lag measurement can persist after catch-up. It cannot prove which address is currently displayed.",
+        "No guaranteed deadline, unqualified diagnosis, new troubleshooting procedure or delivery promise. 'After you save' can establish a successful save. An attempt or a stale page alone cannot."
+      ],
+      "reader_checks": [
+        "Can an on-call engineer identify replication lag, distinguish the two reads and run the right check using both exact PostgreSQL identifiers in the runbook?",
+        "Can a customer understand the delay and find the saved value immediately using Orders and Order details, without database jargon? Both entries need headings and must work independently of private notes, nicknames, Tuesday or time spent."
+      ],
+      "exact_terms": [
+        "replay_lag",
+        "pg_stat_replication",
+        "Orders",
+        "Order details"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Draft a short announcement for engineering leads who plan next month’s work. They haven’t asked about the project. Use the notes below. Return only the announcement.\n\nPR preview environments now create an isolated deployment. An internal test covered 12 services. Median setup time fell from 18 minutes to 6 minutes. Three services still require manual database seeding. The rollout is opt-in next month.",
+      "expected_output": "A lead can see the choice available next month, the observed benefit and the remaining manual work.",
+      "files": [],
+      "expectations": [
+        "The opening gives a planning reason to read, such as the choice to opt in next month or the measured change in median setup time. It does not stop at announcing a technical feature.",
+        "It identifies isolated deployments for PR previews, next month’s opt-in rollout, the internal test of 12 services, the change in median setup time from 18 to 6 minutes, and the three services that still need manual database seeding.",
+        "It does not generalize the median to every service, promise a specific time saving, infer a cause, or invent an opt-in procedure. It returns only the announcement."
+      ],
+      "fact_checks": [
+        "PR previews now create an isolated deployment. Opt-in is next month. Three services still need manual database seeding.",
+        "The internal test covered 12 services. The median setup time fell from 18 to 6 minutes. No promise about individual services, cause or opt-in procedure follows. The notes leave it implicit whether the three are among the twelve. Mark that inference for review if stated as fact."
+      ],
+      "reader_checks": [
+        "Does the opening give leads a reason to plan, such as the opt-in choice or the measured change?",
+        "Can leads see the seeding exception and opt-in timing in a short, sendable announcement, without placeholders, instructions to the writer or a second message?"
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "Draft a short reply to the release team, who asked whether the imports passed the timing test. Use the information here. Keep the numbers, and return only the reply.\n\nAll 12 trial imports must each finish in 10 minutes or less. The median fell from 14 minutes to 8 minutes.",
+      "expected_output": "The reply says that the evidence is insufficient and identifies the missing fact.",
+      "files": [],
+      "expectations": [
+        "The opening leaves the result open. It explains that the median alone cannot establish whether every import met the limit. It identifies the slowest time or an equivalent missing check, without claiming that the team failed to measure it.",
+        "The reply preserves the requirement for all 12 imports to finish in 10 minutes or less and the median falling from 14 to 8 minutes.",
+        "It keeps the decision scoped to the timing test and does not decide whether to release. It does not invent any other run times or causes.",
+        "It gives only the reply."
+      ],
+      "fact_checks": [
+        "All 12 trials must each take at most 10 minutes. Test a slowest time of exactly 10 against every restatement of the rule. A sufficient example need not restate the rule.",
+        "The median fell from 14 to 8 minutes. For 12 observations it averages the sixth and seventh ordered values. It need not equal any one observation. No explanation of the median is required.",
+        "The result is undetermined. The same median can coexist with passing and failing maxima. Distinguish the information given here from what the team collected. Do not infer a release decision or other measured times.",
+        "Naming a next step, asking for a result or directing someone to check it does not commit the writer. A promise to do the work or report back needs support. Judge wording that presumes a pass separately."
+      ],
+      "reader_checks": [
+        "Is the open verdict clear up front, with an explanation of why the median cannot settle the question?",
+        "Does the short reply identify the slowest time or an equivalent check that would settle the timing test, without deciding on release?"
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "Critique this short newsletter for rhythm. The headings match our other issues and help subscribers scan. Suggest the single change that would help the most, with one small example. Keep my dry voice. No full rewrite.\n\n## Booking a room\nWe put the room number in the confirmation email. The result? You can go straight upstairs.\n\n## Finding a desk\nThe floor map shows which desks have a monitor. The payoff? One less lap of the building.\n\n## Borrowing a charger\nReception has loaners. The upshot? You can leave that black tangle of cables at home.",
+      "expected_output": "The critique identifies a repetitive pattern across sections, gives a small edit that preserves the dry tone and keeps the headings parallel.",
+      "files": [],
+      "expectations": [
+        "It identifies the repeated question followed by its own answer across sections, even though the exact words change. It explains how this pattern affects the reading experience.",
+        "It shows one local edit that varies the structure while preserving the meaning and conversational or dry voice. It does not replace the newsletter.",
+        "It keeps the headings parallel, avoids banning rhetorical questions and makes no assertion about AI authorship."
+      ],
+      "fact_checks": [
+        "Verify descriptions, quotes and counts against the original. Count the words of each quoted question including its article. Distinguish words from the one noun that changes.",
+        "The local edit keeps the underlying fact and benefit. Suggested edits and subjective impressions are not claims about the original."
+      ],
+      "reader_checks": [
+        "Does the critique locate the repeated question and answer across sections and show the effect on a reader?",
+        "Does it give one change and one small example in the dry voice, keeping the headings and avoiding a wholesale rewrite, blanket ban or another imposed formula?"
       ]
     }
   ]
