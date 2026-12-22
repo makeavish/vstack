@@ -75,9 +75,18 @@ separately.
 
 Write every artifact for someone who hasn't read the PR or the original
 request. Start by explaining the problem, what the PR changes, and why it
-matters. Then show the evidence, such as a visual diff or a benchmark
-comparison. If neither fits, write a short Markdown code tour. Link to the
-key changes and show what you checked and what you observed.
+matters. Link to the key changes and show what you checked and observed.
+
+For a new report, prefer self-contained HTML (`embedded_html`) when a visual
+makes the change easier to understand. For example, diagram a request path
+or chart measured timings. Otherwise, use Markdown (`generic`), such as a
+short code tour or test summary. Attach screenshots and videos to Markdown
+reports.
+
+Keep HTML styles, data, and assets inline. Add interaction only when it
+helps reviewers explore the evidence. Before publishing, render the report
+and check that labels are legible, the visual matches the evidence, and
+any controls work.
 
 Check the report source and attachments for secrets and private details.
 Publish only material intended for the PR's audience. Pin each version to the
@@ -85,14 +94,13 @@ full SHA you actually checked. Reuse the same name and type to update your
 report in place. Rerun the check before associating it with a newer commit.
 
 Use GitHub MCP's `pull_request_artifact_write` with `method=publish`, `name`,
-`body`, `commit_oid`, and `type`. Use `generic` for Markdown and `embedded_html`
-for self-contained interactive HTML. If the tool is missing, use the
+`body`, `commit_oid`, and `type`. If the tool is missing, use the
 [REST API](https://docs.github.com/en/rest/pulls/artifacts) with the PR's
 base repository (`owner/repo`) and number.
 
 ```sh
 gh api --method PUT "repos/$repo/pulls/$pr/artifacts/render-time" \
-  -f type=generic -f commit_oid="$sha" -F body=@report.md
+  -f type=embedded_html -f commit_oid="$sha" -F body=@report.html
 ```
 
 For screenshots or video, publish with the

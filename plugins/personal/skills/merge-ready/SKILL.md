@@ -98,7 +98,8 @@ another lab, ask the user.
 - Check the title, description, and attachments for secrets and private
   details.
 - Open a real PR, not a draft, so review bots run.
-- Apply "PR artifacts" in the `file-pr` skill to every new or existing PR.
+- For new and existing PRs, follow "PR artifacts" in the `file-pr` skill to
+  decide when to publish, choose visual HTML or Markdown, and verify the report.
 
 ## Babysitting
 
