@@ -1,6 +1,6 @@
 ---
 name: review-loop
-description: Review a change in a loop with a model from a different AI lab until both agents agree. Use when the user says "review loop" or "codex loop".
+description: Review a change in a loop with a model from a different AI lab, defaulting to the latest Claude Opus. Use when the user says "review loop" or "codex loop".
 ---
 
 # review-loop
@@ -33,15 +33,14 @@ Then pick the reviewer in this order:
    name.
 2. The order of labs or models in the user's instruction files, skipping your
    own lab.
-3. The first lab you can reach that is not your own: OpenAI, Anthropic,
-   Google, then xAI.
+3. Try Anthropic first, then OpenAI, Google, and xAI. Skip your own lab
+   and any lab whose reviewer is unavailable.
 
-Use the chosen lab's flagship model at `xhigh` reasoning effort, or the
-nearest effort it offers, unless the user named a model or effort. Examples
-when this was written: GPT Astra, Claude Opus, Gemini Neon, Grok. Names
-change and each route lists its own models, so resolve the model from the
-harness or CLI list. Do not hardcode a model ID. Record provider, model, and
-effort only if exposed.
+If the user hasn't named a reviewer model, use the latest available Claude
+Opus for Anthropic and the flagship model for other labs. Resolve the model
+from the harness or CLI at the start of the loop. Do not hardcode a model ID.
+Use `xhigh` reasoning effort or the nearest supported level unless the user
+specifies an effort. Record provider, model, and effort only if exposed.
 
 The reviewer's lab, and the provider that serves it, receive the diff and
 the code it reads. If the user's instructions limit which vendors may see
@@ -87,8 +86,10 @@ missing or pre-failing checks in the brief.
 ## 2. Start the reviewer
 
 In T3 Code, call `orchestrator_capabilities` to find the reviewer's model and
-how to set effort. When more than one provider lists the model, prefer the
-one run by the model's own lab. Use `delegate_task` every round
+how to set effort. For the default Opus reviewer, use `search: "opus"` and
+pass the newest available Opus ID in `target.model`. When more than one
+provider lists the model, prefer the one run by the model's own lab.
+Use `delegate_task` every round
 (`role: "review"`, `mode: "async"`). Save `taskId`. New `clientRequestId` per
 round. `childThreadId` is storage, not the next target. Do not use
 `t3_thread_send`, `create_threads`, or `t3_thread_launch` for review. If T3
@@ -98,7 +99,9 @@ Outside T3 Code, run the reviewer's CLI with the read-only review command
 from the matching skill:
 
 - OpenAI: `codex` (`codex exec --sandbox read-only`)
-- Anthropic: `claude-cli` (`claude -p --permission-mode manual`)
+- Anthropic: `claude-cli` (`claude -p --permission-mode manual --model opus`
+  by default). Replace `opus` with the requested model or, if the alias lags,
+  the latest available Opus ID.
 - Google: `antigravity-cli` (`agy --sandbox -p`)
 - xAI: `grok-build-cli` (`grok --sandbox read-only -p`)
 

@@ -16,13 +16,13 @@ Personal Codex and Claude Code agent skills for web research, Socratic tutoring,
 | [merge-ready](plugins/personal/skills/merge-ready/SKILL.md) | Takes a change to a pull request with nobody watching: proves it, reviews it with `review-loop`, files the PR, and babysits CI and review bots. Verifies [required artifacts](#github-pr-artifacts) on the latest commit before handoff. Proof does not have to become a permanent test: a throwaway test is deleted unless it clears the repo's testing bar. Stops when the PR is ready for you to merge and never merges it. The handoff sorts the decisions it made for you by how hard they are to undo. |
 | [modernize](plugins/personal/skills/modernize/SKILL.md) | Brings an old PR up to date and decides whether it should still exist: recommends modernize, rework, or close, then rebases and pushes only when the PR still belongs. |
 | [research](plugins/personal/skills/research/SKILL.md) | Checks web sources, compares public discussions, and reads video transcripts. Uses free sources and Codex Search first, with dedicated readers for nine sites and Aside as an optional last resort. |
-| [review-loop](plugins/personal/skills/review-loop/SKILL.md) | Reviews a change in a loop with a model from a different AI lab than the one doing the work, so the two do not share blind spots: a Claude agent is reviewed by GPT, a GPT agent by Claude, then Gemini or Grok if the first choice is unreachable. The reviewer hunts for problems, the agent judges which are real and which matter, up to 3 rounds by default, a findings ledger, and the smallest fix for each real finding. Proves each fix without adding a test just to satisfy the reviewer. Runs through T3 Code delegation or the reviewer's CLI. Formerly `codex-loop`; still triggers on "codex loop". |
+| [review-loop](plugins/personal/skills/review-loop/SKILL.md) | Reviews changes with the latest available Claude Opus by default. When Claude writes the change, GPT reviews it to keep reviews cross-lab. You can name a different reviewer. The agent verifies findings, tracks decisions, and makes the smallest fix for each real problem. The loop runs for up to 3 rounds by default through T3 Code or the reviewer's CLI. Formerly `codex-loop`, it still triggers on "codex loop". |
 | [socratic-tutor](plugins/personal/skills/socratic-tutor/SKILL.md) | Starts a lesson when you say “teach me”. Tracks progress, revisits earlier material, and checks mastery. [Fast mode](#socratic-tutor) starts with a worked example and asks at most one question. |
 | [writing](plugins/personal/skills/writing/SKILL.md) | Drafts, rewrites, critiques, or helps unblock prose while preserving facts and voice. Uses the audience’s vocabulary, keeps caveats with their claims, and checks for repetitive phrasing across sections. The [blind evaluator](plugins/personal/skills/writing/evals/README.md) checks accuracy and usefulness separately from style. |
 
 ## Installation
 
-Plugin version **1.26.0**.
+Plugin version **1.27.0**.
 
 ### skills.sh
 
