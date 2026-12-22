@@ -21,7 +21,7 @@ Personal Codex and Claude Code agent skills for web research, writing, cross-lab
 
 ## Installation
 
-Plugin version **1.24.0**.
+Plugin version **1.25.0**.
 
 ### skills.sh
 
@@ -95,7 +95,9 @@ JSON
 
 `file-pr` and `merge-ready` require at least one [GitHub PR artifact](https://docs.github.com/en/pull-requests/reference/pull-request-artifacts) when requested or when the PR changes **5 or more files** or **200 or more lines** (additions + deletions). Both counts exclude test files, generated files, vendored code, lockfiles, pure renames, and formatting-only changes.
 
-Readers can start with the artifact. It explains the problem, what the PR changes, and why it matters before showing the evidence. For example, a five-file refactor can use a short code tour with the checks that verified it.
+Readers can start with the artifact. It explains the problem, what the PR changes, and why it matters before showing the evidence.
+
+For new reports, both skills prefer self-contained HTML when a visual helps, such as a diagram of a request path or a chart of benchmark results. They check the rendered report and any controls before publishing. Markdown is the default for other reports and supports screenshot and video attachments. Updates keep the original format.
 
 After each push, `merge-ready` checks the full diff again. A required report must match the latest commit and appear in the PR’s Verification section before handoff.
 
