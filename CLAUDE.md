@@ -1,3 +1,7 @@
-When adding or updating a skill, always bump the plugin version in `plugins/personal/.claude-plugin/plugin.json` and update README.md
+When adding or updating a skill, update README.md and bump the plugin version once per PR relative to the base branch. Use the same version for all follow-up commits in that PR.
 
-Bump the plugin version only once per PR, relative to the base branch. All skill changes and follow-up commits in the same PR must share that version; do not bump it again for each request or commit. Keep both plugin manifests and the README version in sync.
+Keep the version in README.md in sync with all three manifests under `plugins/personal/`.
+
+- `.antigravity-plugin/plugin.json`
+- `.claude-plugin/plugin.json`
+- `.codex-plugin/plugin.json`
