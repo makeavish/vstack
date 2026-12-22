@@ -62,10 +62,20 @@ comment is needed, use the `leaving-pr-comments` skill.
 
 ## PR artifacts
 
-Once the PR exists, use its **Artifacts** tab for evidence worth inspecting
-separately, such as a visual diff, a benchmark comparison, or a code tour.
-If a command and its result tell the whole story, keep them in Verification
-unless the user asked for an artifact.
+If the PR changes **5 or more files** or **200 or more lines** (additions +
+deletions), publish at least one report in its **Artifacts** tab, even if
+one command proves the change. Count the full PR diff against the freshly
+fetched base (e.g. `git diff --numstat origin/main...HEAD`). Exclude
+generated files, vendored code, lockfiles, pure renames, and formatting-only
+changes from both counts.
+
+Requested artifacts are required at any size. For other small PRs, keep
+simple results in Verification and publish only evidence worth inspecting
+separately.
+
+Choose a report that shows the change, such as a visual diff or a benchmark
+comparison. If neither fits, write a short Markdown code tour. Link to the
+key changes and show what you checked and what you observed.
 
 Check the report source and attachments for secrets and private details.
 Publish only material intended for the PR's audience. Pin each version to the
@@ -101,5 +111,6 @@ directly. Otherwise edit the latest PR description to add
 is rate-limited, send the full updated description with
 `gh api --method PATCH "repos/$repo/pulls/$pr" -F body=@description.md`.
 
-If publishing fails, tell the user why and keep the proof inline when filing.
-For a requested report, provide the local file if upload fails.
+If publishing or verification fails, tell the user why and keep the proof
+inline when filing. For a required artifact, provide the local report and
+flag the unmet requirement.
