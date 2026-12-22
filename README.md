@@ -93,9 +93,11 @@ JSON
 
 ### GitHub PR artifacts
 
-`file-pr` and `merge-ready` require at least one [GitHub PR artifact](https://docs.github.com/en/pull-requests/reference/pull-request-artifacts) when requested or when the PR changes **5 or more files** or **200 or more lines** (additions + deletions). Both counts exclude generated files, vendored code, lockfiles, pure renames, and formatting-only changes.
+`file-pr` and `merge-ready` require at least one [GitHub PR artifact](https://docs.github.com/en/pull-requests/reference/pull-request-artifacts) when requested or when the PR changes **5 or more files** or **200 or more lines** (additions + deletions). Both counts exclude test files, generated files, vendored code, lockfiles, pure renames, and formatting-only changes.
 
-For example, a five-file refactor can use a short code tour with the checks that verified it. After each push, `merge-ready` checks the full diff again. A required report must match the latest commit and appear in the PR’s Verification section before handoff.
+Readers can start with the artifact. It explains the problem, what the PR changes, and why it matters before showing the evidence. For example, a five-file refactor can use a short code tour with the checks that verified it.
+
+After each push, `merge-ready` checks the full diff again. A required report must match the latest commit and appear in the PR’s Verification section before handoff.
 
 To see the Artifacts tab during the public preview, enable **Pull Request Artifacts** in GitHub's **Feature preview** menu. `file-pr` and `merge-ready` can publish reports through `gh api` or a GitHub MCP server with `pull_request_artifacts` enabled. For Markdown reports with screenshots or videos, install [GitHub's CLI extension](https://github.com/github/gh-pr-artifact) with `gh extension install github/gh-pr-artifact`.
 

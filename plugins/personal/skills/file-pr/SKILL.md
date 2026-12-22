@@ -66,14 +66,16 @@ If the PR changes **5 or more files** or **200 or more lines** (additions +
 deletions), publish at least one report in its **Artifacts** tab, even if
 one command proves the change. Count the full PR diff against the freshly
 fetched base (e.g. `git diff --numstat origin/main...HEAD`). Exclude
-generated files, vendored code, lockfiles, pure renames, and formatting-only
-changes from both counts.
+test files, generated files, vendored code, lockfiles, pure renames, and
+formatting-only changes from both counts.
 
 Requested artifacts are required at any size. For other small PRs, keep
 simple results in Verification and publish only evidence worth inspecting
 separately.
 
-Choose a report that shows the change, such as a visual diff or a benchmark
+Write every artifact for someone who hasn't read the PR or the original
+request. Start by explaining the problem, what the PR changes, and why it
+matters. Then show the evidence, such as a visual diff or a benchmark
 comparison. If neither fits, write a short Markdown code tour. Link to the
 key changes and show what you checked and what you observed.
 

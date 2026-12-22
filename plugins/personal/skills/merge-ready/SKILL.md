@@ -139,9 +139,9 @@ Fetch the target branch and check the live PR: head, base, checks, reviews,
 and mergeability. All of these must be true on the latest commit:
 
 - Your proof covers every change in the final diff.
-- Every required PR artifact has been read back, verified against the
-  latest head SHA, and linked in Verification. Inline proof alone cannot
-  satisfy this requirement.
+- Every required artifact has been read back, explains the PR on its own,
+  matches the latest head SHA, and is linked in Verification. Inline proof
+  alone cannot satisfy this requirement.
 - Required checks are green.
 - Review bots have finished, and each finding is fixed or dismissed with a
   written reason.
