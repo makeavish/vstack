@@ -10,10 +10,10 @@ Personal Codex and Claude Code agent skills for web research, writing, cross-lab
 | [claude-cli](plugins/personal/skills/claude-cli/SKILL.md) | General-purpose Claude Code CLI runner (`claude`, `claude -p`) — code analysis, refactoring, reviews, automated editing, background agents, and structured output. Covers Fable 5.1, Opus 5.5, Sonnet 5.5, and Haiku 4.5, with provider-specific alias guidance. Defaults to Opus; multiple Fable instances require explicit cost confirmation. |
 | [codex](plugins/personal/skills/codex/SKILL.md) | Runs Codex CLI for code analysis, refactoring, and editing. Defaults to GPT-6.3 Astra (`gpt-6.3-astra`). You can choose another model, sandbox mode, reasoning effort, and fast mode. |
 | [council](plugins/personal/skills/council/SKILL.md) | Reviews code, designs, documents, or ideas with three models from three other AI labs. The agent checks disputed claims against evidence and explains each round’s changes, declined suggestions, and open questions. Uses the `review-loop` budget. Only code reviews get scores out of 10. Runs only on request because each round pays for three flagship models and sends the work to three vendors. |
-| [file-pr](plugins/personal/skills/file-pr/SKILL.md) | Files a short PR that leads with the problem, summarizes verification, and credits the model and harness. Publishes visual diffs, performance reports, and code tours as commit-linked [GitHub PR artifacts](https://docs.github.com/en/pull-requests/reference/pull-request-artifacts) in Markdown or interactive HTML. Can update an artifact on an existing PR. Falls back to REST when GitHub's GraphQL rate limit is exhausted. |
+| [file-pr](plugins/personal/skills/file-pr/SKILL.md) | Files a short PR that leads with the problem, summarizes verification, and credits the model and harness. Requires a [GitHub PR artifact](#github-pr-artifacts) for larger changes. Publishes visual diffs, performance reports, and code tours in Markdown or interactive HTML. Can update an artifact on an existing PR. Falls back to REST when GitHub's GraphQL rate limit is exhausted. |
 | [grok-build-cli](plugins/personal/skills/grok-build-cli/SKILL.md) | General-purpose Grok Build CLI runner (`grok`, `grok -p`; formerly Cursor CLI) — code analysis, reviews, planning, refactoring, and automated editing with account-specific model discovery, read-only sandboxing, permissions, structured output, and session resume. Suggests Composer, Muse, and Grok models; defaults to Composer. Covers upgrading from the legacy Cursor CLI. |
 | [leaving-pr-comments](plugins/personal/skills/leaving-pr-comments/SKILL.md) | Formats comments that an agent posts on GitHub on your behalf: an attribution callout, then a direct reply that leads with the conclusion. |
-| [merge-ready](plugins/personal/skills/merge-ready/SKILL.md) | Takes a change to a pull request with nobody watching: proves it, reviews it with `review-loop`, files the PR, and babysits CI and review bots. Proof does not have to become a permanent test: a throwaway test is deleted unless it clears the repo's testing bar. Stops when the PR is ready for you to merge and never merges it. The handoff sorts the decisions it made for you by how hard they are to undo. |
+| [merge-ready](plugins/personal/skills/merge-ready/SKILL.md) | Takes a change to a pull request with nobody watching: proves it, reviews it with `review-loop`, files the PR, and babysits CI and review bots. Verifies [required artifacts](#github-pr-artifacts) on the latest commit before handoff. Proof does not have to become a permanent test: a throwaway test is deleted unless it clears the repo's testing bar. Stops when the PR is ready for you to merge and never merges it. The handoff sorts the decisions it made for you by how hard they are to undo. |
 | [modernize](plugins/personal/skills/modernize/SKILL.md) | Brings an old PR up to date and decides whether it should still exist: recommends modernize, rework, or close, then rebases and pushes only when the PR still belongs. |
 | [research](plugins/personal/skills/research/SKILL.md) | Checks web sources, compares public discussions, and reads video transcripts. Uses free sources and Codex Search first, with dedicated readers for nine sites and Aside as an optional last resort. |
 | [review-loop](plugins/personal/skills/review-loop/SKILL.md) | Reviews a change in a loop with a model from a different AI lab than the one doing the work, so the two do not share blind spots: a Claude agent is reviewed by GPT, a GPT agent by Claude, then Gemini or Grok if the first choice is unreachable. The reviewer hunts for problems, the agent judges which are real and which matter, up to 3 rounds by default, a findings ledger, and the smallest fix for each real finding. Proves each fix without adding a test just to satisfy the reviewer. Runs through T3 Code delegation or the reviewer's CLI. Formerly `codex-loop`; still triggers on "codex loop". |
@@ -21,7 +21,7 @@ Personal Codex and Claude Code agent skills for web research, writing, cross-lab
 
 ## Installation
 
-Plugin version **1.23.0**.
+Plugin version **1.24.0**.
 
 ### skills.sh
 
@@ -91,7 +91,13 @@ node plugins/personal/skills/research/scripts/research.mjs <<'JSON'
 JSON
 ```
 
-### GitHub PR artifacts (optional)
+### GitHub PR artifacts
+
+`file-pr` and `merge-ready` require at least one [GitHub PR artifact](https://docs.github.com/en/pull-requests/reference/pull-request-artifacts) when requested or when the PR changes **5 or more files** or **200 or more lines** (additions + deletions). Both counts exclude test files, generated files, vendored code, lockfiles, pure renames, and formatting-only changes.
+
+Readers can start with the artifact. It explains the problem, what the PR changes, and why it matters before showing the evidence. For example, a five-file refactor can use a short code tour with the checks that verified it.
+
+After each push, `merge-ready` checks the full diff again. A required report must match the latest commit and appear in the PR’s Verification section before handoff.
 
 To see the Artifacts tab during the public preview, enable **Pull Request Artifacts** in GitHub's **Feature preview** menu. `file-pr` and `merge-ready` can publish reports through `gh api` or a GitHub MCP server with `pull_request_artifacts` enabled. For Markdown reports with screenshots or videos, install [GitHub's CLI extension](https://github.com/github/gh-pr-artifact) with `gh extension install github/gh-pr-artifact`.
 

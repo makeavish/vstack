@@ -98,8 +98,7 @@ another lab, ask the user.
 - Check the title, description, and attachments for secrets and private
   details.
 - Open a real PR, not a draft, so review bots run.
-- Follow "PR artifacts" in the `file-pr` skill for evidence that benefits from
-  a separate report.
+- Apply "PR artifacts" in the `file-pr` skill to every new or existing PR.
 
 ## Babysitting
 
@@ -126,8 +125,10 @@ for edge cases that do not matter, and small performance costs, citing the
 repo's testing bar when you decline a test ask, and list them as follow-ups.
 If another PR makes this one obsolete, stop and ask the user.
 
-When a later push has fresh evidence for an existing PR artifact, republish
-it under the same name for the commit you checked.
+After each push, reapply the `file-pr` artifact rule to the full PR diff.
+Publish missing required reports and refresh existing required reports
+in place with proof from the new head. Update optional reports when you
+have fresh evidence.
 
 Use the `leaving-pr-comments` skill for every comment you post on the user's
 behalf.
@@ -138,6 +139,9 @@ Fetch the target branch and check the live PR: head, base, checks, reviews,
 and mergeability. All of these must be true on the latest commit:
 
 - Your proof covers every change in the final diff.
+- Every required artifact has been read back, explains the PR on its own,
+  matches the latest head SHA, and is linked in Verification. Inline proof
+  alone cannot satisfy this requirement.
 - Required checks are green.
 - Review bots have finished, and each finding is fixed or dismissed with a
   written reason.
