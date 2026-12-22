@@ -1,6 +1,6 @@
 # vstack
 
-Personal Codex and Claude Code agent skills for web research, writing, cross-lab review loops and three-lab council reviews, filing concise pull requests, unattended merge-ready pull requests, pull request upkeep, and working with Claude Code CLI, OpenAI Codex CLI, Google Antigravity CLI, and Grok Build CLI (formerly Cursor CLI).
+Personal Codex and Claude Code agent skills for web research, Socratic tutoring, writing, cross-lab review loops and three-lab council reviews, filing concise pull requests, unattended merge-ready pull requests, pull request upkeep, and working with Claude Code CLI, OpenAI Codex CLI, Google Antigravity CLI, and Grok Build CLI (formerly Cursor CLI).
 
 ## Available Skills
 
@@ -17,11 +17,12 @@ Personal Codex and Claude Code agent skills for web research, writing, cross-lab
 | [modernize](plugins/personal/skills/modernize/SKILL.md) | Brings an old PR up to date and decides whether it should still exist: recommends modernize, rework, or close, then rebases and pushes only when the PR still belongs. |
 | [research](plugins/personal/skills/research/SKILL.md) | Checks web sources, compares public discussions, and reads video transcripts. Uses free sources and Codex Search first, with dedicated readers for nine sites and Aside as an optional last resort. |
 | [review-loop](plugins/personal/skills/review-loop/SKILL.md) | Reviews a change in a loop with a model from a different AI lab than the one doing the work, so the two do not share blind spots: a Claude agent is reviewed by GPT, a GPT agent by Claude, then Gemini or Grok if the first choice is unreachable. The reviewer hunts for problems, the agent judges which are real and which matter, up to 3 rounds by default, a findings ledger, and the smallest fix for each real finding. Proves each fix without adding a test just to satisfy the reviewer. Runs through T3 Code delegation or the reviewer's CLI. Formerly `codex-loop`; still triggers on "codex loop". |
+| [socratic-tutor](plugins/personal/skills/socratic-tutor/SKILL.md) | Starts a lesson when you say “teach me”. Tracks progress, revisits earlier material, and checks mastery. [Fast mode](#socratic-tutor) starts with a worked example and asks at most one question. |
 | [writing](plugins/personal/skills/writing/SKILL.md) | Drafts, rewrites, critiques, or helps unblock prose while preserving facts and voice. Uses the audience’s vocabulary, keeps caveats with their claims, and checks for repetitive phrasing across sections. The [blind evaluator](plugins/personal/skills/writing/evals/README.md) checks accuracy and usefulness separately from style. |
 
 ## Installation
 
-Plugin version **1.25.0**.
+Plugin version **1.26.0**.
 
 ### skills.sh
 
@@ -45,6 +46,7 @@ npx skills add makeavish/vstack --skill merge-ready
 npx skills add makeavish/vstack --skill modernize
 npx skills add makeavish/vstack --skill research
 npx skills add makeavish/vstack --skill review-loop
+npx skills add makeavish/vstack --skill socratic-tutor
 npx skills add makeavish/vstack --skill writing
 ```
 
@@ -90,6 +92,14 @@ node plugins/personal/skills/research/scripts/research.mjs <<'JSON'
 {"action":"comments","url":"https://news.ycombinator.com/item?id=47603657","dryRun":true}
 JSON
 ```
+
+### Socratic tutor
+
+“Teach me SQL joins” starts a regular lesson with 3–5 diagnostic questions, one at a time. “What is a left join?” gets a direct answer.
+
+**Fast mode is off by default.** Start with “Teach me SQL joins in fast mode” or say “fast mode on” during a lesson. The tutor explains the topic with a worked example, asks at most one question about a new case, then gives feedback and stops. Say “fast mode off” to resume regular tutoring with your progress intact. Each new lesson starts in normal mode.
+
+The example and practice question follow the [Institute of Education Sciences guidance on worked examples and retrieval](https://ies.ed.gov/ncee/wwc/PracticeGuide/1). The one-question limit keeps the lesson short. It doesn’t establish mastery.
 
 ### GitHub PR artifacts
 
@@ -152,6 +162,9 @@ To see the Artifacts tab during the public preview, enable **Pull Request Artifa
 │           │   └── SKILL.md
 │           ├── review-loop/
 │           │   └── SKILL.md
+│           ├── socratic-tutor/
+│           │   ├── LICENSE.md
+│           │   └── SKILL.md
 │           └── writing/
 │               ├── evals/
 │               │   ├── README.md
@@ -184,6 +197,8 @@ Conventions:
 - Move reference material into `references/` subdirectory when the SKILL.md gets large
 
 ## Credits
+
+The `socratic-tutor` skill adapts [Jane Street’s Socratic Tutor](https://github.com/janestreet/agent_skills/tree/45a7e47ad18b692e0df94df5619bc38b482f3d51/socratic-tutor) under the [MIT license](plugins/personal/skills/socratic-tutor/LICENSE.md). Fast mode is a vstack addition.
 
 The `council`, `file-pr`, `leaving-pr-comments`, `merge-ready`, `modernize`, and `review-loop` skills come from [t3dotgg/tstack](https://github.com/t3dotgg/tstack) by Theo Browne, used under the MIT license. `merge-ready` is adapted from `full-stop` and the skills it builds on, `review-loop` from `sol-loop`, and `council` from tstack's `council` with the reviewer and stopping rules of `review-loop`; the others are adopted with small changes.
 
