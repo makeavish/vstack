@@ -1,0 +1,17 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "personal",
+  "displayName": "vstack",
+  "version": "1.28.0",
+  "description": "Research public sources, learn through Socratic questions, revise drafts, review code across AI models, and prepare pull requests.",
+  "author": {
+    "name": "makeavish",
+    "url": "https://github.com/makeavish"
+  },
+  "repository": "https://github.com/makeavish/vstack",
+  "license": "MIT",
+  "suggestedPrompts": [
+    "Teach me how a database index works in fast mode.",
+    "Help me rewrite a pull request description for clarity."
+  ]
+}

@@ -1,6 +1,6 @@
 # vstack
 
-Personal Codex and Claude Code agent skills for web research, Socratic tutoring, writing, cross-lab review loops and three-lab council reviews, filing concise pull requests, unattended merge-ready pull requests, pull request upkeep, and working with Claude Code CLI, OpenAI Codex CLI, Google Antigravity CLI, and Grok Build CLI (formerly Cursor CLI).
+Personal agent skills for Antigravity, Claude Code, and Codex. Research public sources, learn through Socratic tutoring, revise drafts, review code across AI labs, and prepare and maintain pull requests.
 
 ## Available Skills
 
@@ -22,7 +22,7 @@ Personal Codex and Claude Code agent skills for web research, Socratic tutoring,
 
 ## Installation
 
-Plugin version **1.27.0**.
+Plugin version **1.28.0**.
 
 ### skills.sh
 
@@ -52,6 +52,36 @@ npx skills add makeavish/vstack --skill writing
 
 When installing individual skills, include their dependencies. `merge-ready` uses `review-loop`, `file-pr`, and `leaving-pr-comments`. `council` uses `review-loop`. Both `file-pr` and `modernize` use `leaving-pr-comments`. Outside T3 Code, `review-loop` and `council` use the CLI skills for their reviewers (`codex`, `claude-cli`, `antigravity-cli`, and `grok-build-cli`).
 
+### Antigravity
+
+Install `personal` from the [plugin directory](plugins/personal/) on GitHub. Antigravity reads its [native manifest](plugins/personal/.antigravity-plugin/plugin.json) and loads the shared skills.
+
+```sh
+agy plugin install https://github.com/makeavish/vstack/tree/main/plugins/personal
+agy plugin list
+```
+
+To install from a local checkout, run `agy plugin install ./plugins/personal` at the repository root. Both install methods copy the files. Rerun the install command to update them.
+
+In an open Antigravity CLI session, run `/skills reload` and check `/skills` for `personal:research`.
+
+#### Load skills directly from a checkout
+
+[Plugin discovery](https://antigravity.google/docs/customization-discovery/) lets Antigravity read your checkout directly, including uncommitted changes. Run `git pull --ff-only` in the checkout to pick up upstream changes without reinstalling.
+
+1. If you installed a copy of vstack, run `agy plugin uninstall personal`. The installed skills can take precedence over local edits.
+2. Add the plugin directory to `~/.gemini/config/plugins.json`. Replace `~/vstack` with your checkout path and preserve any existing entries.
+
+```json
+{
+  "entries": [
+    { "path": "~/vstack/plugins/personal" }
+  ]
+}
+```
+
+Start a new CLI session and check `/skills` for `personal:research`. Select it to verify that its path points into your checkout.
+
 ### Claude Code
 
 ```sh
@@ -77,7 +107,7 @@ codex plugin add personal@makeavish-skills
 
 ### Research
 
-Version 1.22.0 renames `aside-research` to `research`. The plugin lists it as `personal:research` in Codex and Claude Code. Update saved prompts and script paths that use the old name.
+Version 1.22.0 renames `aside-research` to `research`. The plugin lists it as `personal:research` in Antigravity, Claude Code, and Codex. Update saved prompts and script paths that use the old name.
 
 The [research helper](plugins/personal/skills/research/scripts/research.mjs) runs on Node.js 22+ with no npm dependencies. Public providers receive your search terms, public links, or item IDs. Keep private material out of these requests.
 
@@ -131,6 +161,8 @@ To see the Artifacts tab during the public preview, enable **Pull Request Artifa
 │   └── marketplace.json
 ├── plugins/
 │   └── personal/
+│       ├── .antigravity-plugin/
+│       │   └── plugin.json
 │       ├── .claude-plugin/
 │       │   └── plugin.json
 │       ├── .codex-plugin/
@@ -181,9 +213,9 @@ To see the Artifacts tab during the public preview, enable **Pull Request Artifa
 
 1. Create `plugins/personal/skills/<skill-name>/SKILL.md`
 2. Add frontmatter with `name`, `description` (controls auto-trigger), and skill instructions
-3. Bump the version in both `plugins/personal/.claude-plugin/plugin.json` and `plugins/personal/.codex-plugin/plugin.json`
+3. Bump the version once per PR in this README and the Antigravity, Claude Code, and Codex manifests under `plugins/personal/`
 4. Update the skill table and any affected installation or structure documentation in this README
-5. Run the Claude and Codex plugin validators
+5. Run `agy plugin validate --strict ./plugins/personal` and the Claude Code and Codex plugin validators
 6. Reload or reinstall the plugin in the target client
 
 ```text
