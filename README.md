@@ -13,7 +13,7 @@ Personal agent skills for Antigravity, Claude Code, and Codex. Research public s
 | [file-pr](plugins/personal/skills/file-pr/SKILL.md) | Files a short PR that leads with the problem, summarizes verification, and credits the model and harness. Requires a [GitHub PR artifact](#github-pr-artifacts) for larger changes. Publishes visual diffs, performance reports, and code tours in Markdown or interactive HTML. Can update an artifact on an existing PR. Falls back to REST when GitHub's GraphQL rate limit is exhausted. |
 | [grok-build-cli](plugins/personal/skills/grok-build-cli/SKILL.md) | General-purpose Grok Build CLI runner (`grok`, `grok -p`; formerly Cursor CLI) — code analysis, reviews, planning, refactoring, and automated editing with account-specific model discovery, read-only sandboxing, permissions, structured output, and session resume. Suggests Composer, Muse, and Grok models; defaults to Composer. Covers upgrading from the legacy Cursor CLI. |
 | [leaving-pr-comments](plugins/personal/skills/leaving-pr-comments/SKILL.md) | Formats comments that an agent posts on GitHub on your behalf: an attribution callout, then a direct reply that leads with the conclusion. |
-| [merge-ready](plugins/personal/skills/merge-ready/SKILL.md) | Takes a change to a pull request with nobody watching: proves it, reviews it with `review-loop`, files the PR, and babysits CI and review bots. Verifies [required artifacts](#github-pr-artifacts) on the latest commit before handoff. Proof does not have to become a permanent test: a throwaway test is deleted unless it clears the repo's testing bar. Stops when the PR is ready for you to merge and never merges it. The handoff sorts the decisions it made for you by how hard they are to undo. |
+| [merge-ready](plugins/personal/skills/merge-ready/SKILL.md) | Proves a change, reviews it with `review-loop`, files the PR, follows CI and review bots, and verifies [required artifacts](#github-pr-artifacts) on the latest commit. Keeps tests that meet the repo's testing bar. Leaves merging to you. Every final handoff lists decisions by how hard they are to undo and distinguishes live tests from simulations, even when human approval is pending. |
 | [modernize](plugins/personal/skills/modernize/SKILL.md) | Brings an old PR up to date and decides whether it should still exist: recommends modernize, rework, or close, then rebases and pushes only when the PR still belongs. |
 | [research](plugins/personal/skills/research/SKILL.md) | Checks web sources, compares public discussions, and reads video transcripts. Uses free sources and Codex Search first, with dedicated readers for nine sites and Aside as an optional last resort. |
 | [review-loop](plugins/personal/skills/review-loop/SKILL.md) | Reviews changes with the latest available Claude Opus by default. When Claude writes the change, GPT reviews it to keep reviews cross-lab. You can name a different reviewer. The agent verifies findings, tracks decisions, and makes the smallest fix for each real problem. The loop runs for up to 3 rounds by default through T3 Code or the reviewer's CLI. Formerly `codex-loop`, it still triggers on "codex loop". |
@@ -22,7 +22,7 @@ Personal agent skills for Antigravity, Claude Code, and Codex. Research public s
 
 ## Installation
 
-Plugin version **1.28.0**.
+Plugin version **1.28.1**.
 
 ### skills.sh
 
