@@ -45,8 +45,9 @@ It does not grant:
 4. **Review it.** See "Review".
 5. **File the PR.** See "Filing the PR".
 6. **Babysit the PR.** See "Babysitting".
-7. **Hand off** when the readiness gate passes. See "Readiness gate" and
-   "Handoff".
+7. **Hand off** after checking the "Readiness gate". Follow "Handoff" for
+   every outcome, even if approval is pending, you are blocked, or someone
+   else merged the PR.
 
 Stay active from step 1 to step 7. If you end your turn while checks or bots
 are pending and nothing is set to wake you, the work stops, because nobody
@@ -105,10 +106,13 @@ another lab, ask the user.
 
 Use one watcher per PR. Never write your own polling or `sleep` loop.
 
-- **In T3 Code:** handle the existing checks and comments, call
-  `watch_pull_request`, and end your turn. A wake is news, not a verdict;
-  check the readiness gate yourself. Call `unwatch_pull_request` before the
-  handoff or a question.
+- **In T3 Code:** handle the existing checks and comments. Summarize any
+  new decisions in a progress update before calling `watch_pull_request`
+  and ending your turn. On each wake, reread "Readiness gate" and "Handoff"
+  and check the live PR yourself. If checks or bots are still pending, keep
+  the watcher active. When handing back, call `unwatch_pull_request` first,
+  then send the full handoff with all three decision groups in your final
+  message. Unwatch before asking the user a question, too.
 - **Elsewhere:** run `gh pr checks <pr> --watch` as one blocking command. Add
   `--required` when the repo marks required checks. Start it again after
   each push.
@@ -147,7 +151,8 @@ and mergeability. All of these must be true on the latest commit:
 - Review bots have finished, and each finding is fixed or dismissed with a
   written reason.
 - The `review-loop` review agreed on the current behavior diff.
-- No human review still requests changes.
+- All required human approvals are in and no human review still requests
+  changes.
 - The branch is up to date with the default branch, and GitHub reports it as
   mergeable.
 - The PR is open, not a draft, and not set to merge without the user.
@@ -167,12 +172,18 @@ Give one verdict:
 
 If someone else merged the PR, report that instead.
 
-Report the PR link, the final head SHA, the verdict, your proof, the review
-outcome (model, rounds, declined findings), your decisions, and remaining
-risks. State that the PR is still open and unmerged.
+Report the PR link, final head SHA, verdict, whether the PR is still open
+and unmerged, review outcome (model, rounds, declined findings), proof and
+remaining risks. Say what ran locally and in CI. For a reproduction, say
+which parts used real dependencies, which used fixtures and what went
+untested.
 
-Sort the decisions you made for the user into these groups, in this order.
-Omit an empty group.
+Include **Decisions** in every final handoff, even if progress updates
+already covered the choices. Before sending, check that all three labels
+below appear in order. Write "None" for an empty group. Compare the draft
+with the original request, final diff and actions taken outside the PR.
+Add any missing choices, especially changes beyond the original request and
+anything posted as the user.
 
 - **Hard to undo once merged:** a choice that is costly to change after it
   ships, because people, other systems, or stored data start to depend on
@@ -202,7 +213,9 @@ your recommendation first.
 Ask only when you cannot continue alone:
 
 - You cannot prove the change.
-- The readiness gate cannot pass, and you cannot fix that yourself.
+- The readiness gate cannot pass and you cannot fix it yourself. If only
+  human approval is missing, give the full "Waiting for required approval"
+  handoff instead of asking a question.
 - The next step is outside the grant above.
 - The goal is ambiguous in a way that changes the result.
 - Another PR makes this one obsolete.
