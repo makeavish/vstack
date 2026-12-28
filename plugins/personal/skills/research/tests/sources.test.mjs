@@ -113,10 +113,10 @@ test('comparison can read past an unstructured page and retains usable comments 
 
 test('X oEmbed confirms the requested post and discussions omit earlier and suggested items',async()=>{
   const o=sandbox(json({url:x,html:'<p>Original &amp; source</p><script>PRIVATE</script>',author_name:'NASA'}));
-  const post=await o.run({action:'read',url:x});
+  const post=await o.run({action:'read',url:x,provider:'oembed'});
   assert.equal(post.text,'Original & source');assert.equal(o.calls[0][0].hostname,'publish.x.com');
   const s=sandbox(parallel(x,'* [Yesterday]('+x+'1) Prior\n* [Yesterday]('+x+') Original\n* [Today]('+x+'2) Nearby\n* [Today]('+x+'2) Repeated\n## See all the replies\n* [Today]('+x+'3) Other'));
-  const r=await s.run(request(x));
+  const r=await s.run(request(x,{provider:'parallel'}));
   assert.equal(r.items.length,1);assert.equal(r.items[0].text,'Nearby');assert.match(r.relationship,/verify_reply_parent/);
 });
 

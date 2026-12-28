@@ -47,7 +47,8 @@ test('dry runs choose by action, disclose both possible readers and never call a
   for (const [data,expected] of [
     [search('x'),['parallel','you']],[search('reddit'),['codex','parallel']],
     [search('linkedin'),['exa','parallel']],[search('youtube'),['exa','parallel']],
-    [read(x),['oembed','parallel']],[sample(x),['parallel','you']],
+    [read(x),['fxtwitter']],[sample(x),['fxtwitter']],[{...read(x),context:2},['fxtwitter']],
+    [{...sample(x),compare:true},['parallel','you']],[{...read(x),provider:'oembed'},['oembed']],
     [sample(yt),['commentshark','wondel']],[{...read(yt),context:2},['commentshark','wondel']],
     [{...sample(yt),sort:'oldest'},['commentshark']],
     [{...read(yt),action:'transcript'},['exa','wondel']],

@@ -1,6 +1,7 @@
 import {domains, identity, target} from './requests.mjs';
 import {checkError, fail} from './http.mjs';
 import {comments, excerpt, leads, plain, text} from './evidence.mjs';
+import {screenXText,warning} from './x-text.mjs';
 
 async function search(req, provider, {call}) {
   const domain = domains[req.site], {query} = req;
@@ -104,7 +105,15 @@ export async function pages(req, provider, io) {
       url:req.url,omit_script:'true',hide_thread:'true',dnt:'true'}));
     if (target(data.url)?.id !== req.id || target(data.url)?.site !== 'x') fail('unexpected_destination');
     const body = data.html?.match(/<p[^>]*>([\s\S]*?)<\/p>/)?.[1];
-    return {...excerpt(req,plain(body),'post_embed'),author:text(data.author_name,90)};
+    const raw = plain(body);
+    if (!raw.trim()) fail('not_indexed');
+    const content = screenXText(raw), author = screenXText(data.author_name ?? '');
+    const withheld = content.withheld || author.withheld;
+    const possibleTruncation = content.text.length > 6500 ||
+      /(?:…|\.{3})(?:\s+(?:pic\.(?:twitter|x)\.com\/\S+|\[link\]))*$/iu.test(content.text);
+    return {kind:'post_embed',url:req.url,author:author.text.slice(0,90),warning,withheld,possibleTruncation,
+      status:withheld || possibleTruncation || !content.text ? 'partial' : 'ok',
+      text:content.text.slice(0,6500),nextOffset:null};
   }
   let url, content, acquired;
   if (provider === 'parallel') {

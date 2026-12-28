@@ -11,9 +11,10 @@ import {comments,leads,mergeSamples} from './evidence.mjs';
 import {hackerNews} from './hacker-news.mjs';
 import {shark,wondel} from './video.mjs';
 import {mastodon,bluesky,stackExchange} from './public-apis.mjs';
+import {fxtwitter} from './fxtwitter.mjs';
 import {runMonid} from './monid.mjs';
 
-const adapters = {bluesky,mastodon,stackexchange:stackExchange,commentshark:shark,wondel};
+const adapters = {bluesky,mastodon,stackexchange:stackExchange,commentshark:shark,wondel,fxtwitter};
 const gaps = new Set(['no_results','not_indexed','no_comments_found','codex_missing','codex_not_configured','codex_auth_unsupported']);
 
 async function monid(req, options) {
