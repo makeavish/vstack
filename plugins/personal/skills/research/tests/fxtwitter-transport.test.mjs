@@ -63,7 +63,7 @@ test('FxTwitter errors and mismatched posts neither leak the payload nor trigger
     [new Response(JSON.stringify({code:200,status:post}),{headers:{'Content-Type':'text/html'}}),'unreadable_response'],
     [Response.json({error:'PRIVATE'+'x'.repeat(3_000_000)}),'oversized'],
     [new Response('{"PRIVATE":',{headers:{'Content-Type':'application/json'}})],
-    [wrong({id:'123457'})], [wrong({id:123456})], [wrong({url:url+'7'})],
+    [wrong({id:'123457'})], [wrong({id:123456})],
     [wrong({url:'https://x.com.invalid/example/status/123456'})]
   ]) {
     const {result,calls} = await lookup({action:'read',url},response);

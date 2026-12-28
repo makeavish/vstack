@@ -46,7 +46,7 @@ function read(req, post, meta) {
   if (req.metadataOnly) return {...base,status:'ok',metadataOnly:true};
   let raw = post.text;
   if (article) {
-    const blocks = article.content?.blocks;
+    const blocks = article.content?.blocks ?? [];
     if (!Array.isArray(blocks) || typeof article.title !== 'string' ||
         blocks.some(b=>typeof b?.text !== 'string')) fail('unreadable_response');
     if (!blocks.some(b=>b.text.trim())) return {...base,status:'partial',articleBodyMissing:true};
