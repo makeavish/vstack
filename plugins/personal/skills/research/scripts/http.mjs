@@ -39,6 +39,7 @@ const methods = {
 const readOrigins = new Set(['https://hacker-news.firebaseio.com','https://hn.algolia.com',
   'https://mastodon.social','https://public.api.bsky.app','https://api.stackexchange.com',
   'https://www.commentshark.com','https://publish.x.com']);
+const fxEndpoint = /^https:\/\/api\.fxtwitter\.com\/2\/(?:status|conversation)\/[1-9]\d{0,21}$/;
 
 export function connection(transport, signal) {
   async function request(url, body) {
@@ -50,6 +51,8 @@ export function connection(transport, signal) {
       options.headers = { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream',
         'MCP-Protocol-Version': '2025-06-18' };
       options.body = JSON.stringify(body);
+    } else if (fxEndpoint.test(url)) {
+      options.headers['User-Agent'] = 'vstack-research/1.0';
     } else if (!readOrigins.has(new URL(url).origin)) fail('invalid_request');
     const res = await transport(url, options);
     if (res.redirected || !res.ok || !res.body) {
@@ -60,6 +63,10 @@ export function connection(transport, signal) {
         throw new Failure(problem(String(res.status)), Number.isSafeInteger(seconds) && seconds > 0 ? seconds : undefined);
       }
       fail(res.redirected ? 'unexpected_destination' : 'unavailable');
+    }
+    if (fxEndpoint.test(url) && !/^application\/json(?:\s*;|$)/i.test(res.headers.get('content-type') || '')) {
+      await res.body.cancel();
+      fail('unreadable_response');
     }
     const reader = res.body.getReader(), decoder = new TextDecoder();
     let raw = '', bytes = 0;
@@ -74,7 +81,8 @@ export function connection(transport, signal) {
 
   async function get(url) {
     const data = JSON.parse(await request(url));
-    checkError(data);
+    // In FxTwitter v2, status is the post itself. Never classify its prose as an API error.
+    checkError(fxEndpoint.test(url) && data?.status?.type ? {...data,status:undefined} : data);
     return data;
   }
   async function call(provider, name, args) {

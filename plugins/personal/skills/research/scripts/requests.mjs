@@ -73,7 +73,7 @@ const searches = {
   youtube: ['exa', 'parallel'], tiktok: ['parallel', 'you'], hn: ['algolia', 'parallel'],
 };
 const reads = {
-  x: ['parallel', 'you'], reddit: ['codex', 'parallel'], linkedin: ['exa', 'parallel'],
+  x: ['fxtwitter'], reddit: ['codex', 'parallel'], linkedin: ['exa', 'parallel'],
   youtube: ['exa', 'parallel'], tiktok: ['parallel','you'], hn: ['hn', 'algolia'],
   bluesky: ['bluesky'], mastodon: ['mastodon'], stackoverflow: ['stackexchange'],
 };
@@ -81,7 +81,8 @@ const reads = {
 function routes(req) {
   const { site, action } = req;
   if (action === 'search') return searches[site] || ['parallel', 'exa'];
-  if (site === 'x' && action === 'read') return ['oembed', 'parallel'];
+  // Compare like-for-like cached snapshots separately from verified direct replies.
+  if (site === 'x' && req.compare) return ['parallel', 'you'];
   if (action === 'transcript') {
     if (site === 'tiktok') return [];
     return req.lang ? ['wondel'] : ['exa', 'wondel'];
@@ -96,6 +97,7 @@ function routes(req) {
 function options(req) {
   const { site, action } = req;
   const chosen = new Set(action === 'transcript' ? routes(req) : [...routes(req), ...pages]);
+  if (site === 'x' && action === 'read') chosen.add('oembed');
   if (site === 'youtube') chosen.add('wondel');
   if (site === 'hn' && action === 'comments') chosen.add('sidetrip');
   if (['youtube', 'tiktok', 'reddit'].includes(site) && !req.comment && !req.lang) chosen.add('monid');
@@ -124,7 +126,7 @@ export function prepare(data) {
     }
   } else {
     check(['read','comments','transcript'].includes(action));
-    if (action === 'read') keys('action','url','context','provider','offset');
+    if (action === 'read') keys('action','url','context','provider','offset','metadataOnly');
     if (action === 'comments') keys('action','url','limit','provider','offset','sort','compare');
     if (action === 'transcript') keys('action','url','provider','lang','offset');
     const post = target(data.url);
@@ -165,7 +167,15 @@ export function prepare(data) {
     check(req.providers.includes(specific));
     req.providers = [specific];
   }
+  const fx = req.providers[0] === 'fxtwitter';
+  if (fx) check(/^[1-9]\d{0,21}$/.test(req.id));
+  if (data.metadataOnly !== undefined) {
+    check(fx && req.action === 'read' && typeof data.metadataOnly === 'boolean');
+    check(!data.metadataOnly || !req.offset);
+    req.metadataOnly = data.metadataOnly;
+  }
   // Offsets are character offsets into one provider's snapshot.
-  if (req.offset) check(['exa', 'you', 'parallel'].includes(provider) || (provider === 'wondel' && req.action === 'transcript'));
+  if (req.offset) check(['exa', 'you', 'parallel'].includes(provider) ||
+    (provider === 'wondel' && req.action === 'transcript') || (fx && req.action === 'read'));
   return req;
 }
