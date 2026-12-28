@@ -13,6 +13,7 @@ import {shark,wondel} from './video.mjs';
 import {mastodon,bluesky,stackExchange} from './public-apis.mjs';
 import {fxtwitter} from './fxtwitter.mjs';
 import {treg} from './treg.mjs';
+import {tregKeyConfigured} from './treg-key.mjs';
 import {runMonid} from './monid.mjs';
 
 const adapters = {bluesky,mastodon,stackexchange:stackExchange,commentshark:shark,wondel,fxtwitter};
@@ -60,7 +61,7 @@ export async function run(data, options = {}) {
     if (req.action === 'doctor') {
       if (dryRun) return {status:'plan',action:'doctor',providers:[],browser:false};
       return {status:'ok',sites:Object.keys(domains),codexCli:codexStatus(options.spawn),
-        tregKeyConfigured:!!(options.tregToken ?? process.env.TREG_TOKEN),
+        tregKeyConfigured:tregKeyConfigured(options),
         monidKeyConfigured:!!(options.key ?? process.env.MONID_API_KEY),
         browser:'explicit_only',network:'not_probed'};
     }

@@ -1,6 +1,12 @@
 # Optional Treg research
 
-Use the [research helper](../scripts/research.mjs) with an existing dedicated `TREG_TOKEN` in the environment. Keep it out of arguments, chat and files. Prefer a separate team without connected accounts or funds. No vendor installer, MCP server, browser login or social credentials are needed. The helper never selects Treg as a fallback.
+Use the [research helper](../scripts/research.mjs) with a dedicated Treg key. Prefer a separate team without connected accounts or funds. Keep the key out of arguments, chat and files. No vendor installer, MCP server, browser login or social credentials are needed. The helper never selects Treg as a fallback.
+
+On macOS, agents running under the same user can share a generic password in the login Keychain. In Keychain Access, use `vstack.research.treg` as the item name, your Mac account’s short name as the account and the Treg key as the password.
+
+Only a live Treg request reads the password. macOS may ask you to approve access for `/usr/bin/security`. The helper waits up to one minute. **Always Allow** lets future calls run unattended and can also let other processes running as your user read this key through `security`.
+
+On any platform, an existing `TREG_TOKEN` environment variable takes precedence. An empty value disables Treg. Send `{"action":"doctor"}` to check `tregKeyConfigured` locally. For Keychain this checks only whether the entry exists. If this is true but a lookup returns `treg_not_configured`, check whether the Keychain is locked or the access prompt was denied or timed out.
 
 Send a single JSON object on standard input. Include `"provider":"treg"`, `site` and `action`. Use `"dryRun":true` to check the endpoint offline. Omit it for a real lookup. List requests accept `limit` from 1 to 8 (default 5). This bounds the returned sample, even if the provider sends more.
 

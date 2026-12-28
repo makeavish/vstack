@@ -93,9 +93,9 @@ test('permalinks normalize aliases, remove tracking and preserve distinct commen
 });
 
 test('doctor returns only routing capabilities and checks login type locally',async()=>{
-  const s=stub();s.options.key='PRIVATE';
+  const s=stub();s.options.key='PRIVATE';s.options.tregToken='PRIVATE';
   const r=await run({action:'doctor'},s.options);
-  assert.equal(r.status,'ok');assert.equal(r.monidKeyConfigured,true);
+  assert.equal(r.status,'ok');assert.equal(r.monidKeyConfigured,true);assert.equal(r.tregKeyConfigured,true);
   assert.equal(s.requests.length,0);assert.equal(s.spawns.length,1);
   assert.deepEqual(s.spawns[0].slice(0,2),['codex',['login','status']]);
   assert.ok(!JSON.stringify(r).includes('PRIVATE'));
