@@ -34,6 +34,7 @@ test('Treg is explicit, plans offline and cannot run without its own credential'
 
 test('unapproved inputs and private or non-canonical destinations fail offline',async()=>{
   for (const extra of [{endpoint:'tools.send'},{site:'constructor'},{action:'post'},{headers:{}},{limit:9},
+    {query:'sk-abcdefgh12'},{query:'key sk-proj-abcdefgh'},{query:'key_sk-proj-abcdefgh'},
     {query:'person@example.com'},{query:'Authorization: PRIVATE'},{query:'https://internal.example.com'}]) {
     await lookup({...news,...extra},null,'invalid_request');
   }
@@ -75,10 +76,11 @@ test('Treg withholds directives in quotes, metadata and generated answers',async
 });
 
 test('a site map stays on the requested origin and text extraction rejects a reported redirect',async()=>{
-  const {items,request} = await lookup({site:'web',action:'map',url,query:'guide'},
+  const url = 'https://example.com/topics/risk-management', query = 'risk-management software';
+  const {items,request} = await lookup({site:'web',action:'map',url,query},
     {output:{results:[url,{url:url+'/guide'},'https://elsewhere.com/']}});
   assert.deepEqual(items,[{url},{url:url+'/guide'}]);
-  assert.deepEqual(request[1],{url,q:'guide',limit:5});
+  assert.deepEqual(request[1],{url,q:query,limit:5});
   const read = {site:'web',action:'read',url};
   await lookup(read,{output:{pages:[{url,final_url:'https://elsewhere.com/',text:'PRIVATE'}]}},'unexpected_destination');
   const page = await lookup(read,{output:{pages:[{markdown:'Docs https://example.com/PRIVATE'}]}});

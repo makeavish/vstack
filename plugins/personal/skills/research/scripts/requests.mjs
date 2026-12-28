@@ -7,7 +7,7 @@ export const domains = {
 
 export function check(ok) { if (!ok) throw new Error('invalid_request'); }
 
-const sensitive = /[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2066-\u2069\ufeff]|(?:^|[\s"(<])[^\s@/]+@[^\s@]+\.[^\s@]+|(?:api[_-]?key|token|secret|password|cookie|authorization|session(?:id)?)\s*[:=]|bearer\s+\S+|(?:monid_|sk-|ghp_|github_pat_|xox[bpa]-|AKIA)[A-Za-z0-9_.-]{8,}/iu;
+const sensitive = /[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2066-\u2069\ufeff]|(?:^|[\s"(<])[^\s@/]+@[^\s@]+\.[^\s@]+|(?:api[_-]?key|token|secret|password|cookie|authorization|session(?:id)?)\s*[:=]|bearer\s+\S+|(?:monid_|(?<![a-z])sk-|ghp_|github_pat_|xox[bpa]-|AKIA)[A-Za-z0-9_.-]{8,}/iu;
 
 export function keywords(raw) {
   check(typeof raw === 'string' && raw.length <= 180 && raw.trim() && !sensitive.test(raw));
