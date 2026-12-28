@@ -1,6 +1,7 @@
 // The caller selects a fixed tool and builds its parameters. Never execute a catalog
 // template, a suggested retry, or a redirect. The :free suffix is the pre-call guard.
 import {Failure, checkError, fail, readBounded, retryAfter} from './http.mjs';
+import {readTregKey} from './treg-key.mjs';
 
 function refusal(res, url) {
   const {status, headers} = res;
@@ -16,7 +17,9 @@ function refusal(res, url) {
   if (!res.body || !/^application\/json(?:\s*;|$)/i.test(headers.get('Content-Type') || '')) return 'unreadable_response';
 }
 
-export async function callFree({endpoint,body,query}, {tregToken=process.env.TREG_TOKEN,transport=globalThis.fetch}={}) {
+export async function callFree({endpoint,body,query}, options={}) {
+  const {transport=globalThis.fetch} = options;
+  const tregToken = readTregKey(options);
   if (!tregToken) fail('treg_not_configured');
   if (typeof tregToken !== 'string' || !/^[\w.~+-]{1,4096}={0,2}$/.test(tregToken) ||
       typeof endpoint !== 'string' || !/^[a-z0-9_-]+(?:\.[a-z0-9_-]+)+$/.test(endpoint) ||

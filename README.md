@@ -22,7 +22,7 @@ Personal agent skills for Antigravity, Claude Code, and Codex. Research public s
 
 ## Installation
 
-Plugin version **1.30.0**.
+Plugin version **1.31.0**.
 
 ### skills.sh
 
@@ -113,7 +113,7 @@ The [research helper](plugins/personal/skills/research/scripts/research.mjs) run
 
 - Keyless lookups work without Aside. When native web search is unavailable, the optional Codex CLI bridge uses an existing ChatGPT allowance for cached searches.
 - [FxTwitter](plugins/personal/skills/research/references/sources.md#fxtwitter) reads public X posts, attached Articles and direct replies by default. It sees your IP address and the post ID. The helper sends no X credentials or cookies. Use `"metadataOnly":true` to check a reply parent without passing post text to the agent. For the official X embed, select `"provider":"oembed"`.
-- [Treg](plugins/personal/skills/research/references/treg.md) adds public web, news, papers, product reviews, search trends, social posts, jobs, ads and professional lookups. Select `"provider":"treg"` with a dedicated `TREG_TOKEN` to use fixed `:free` endpoints. Treg and its providers receive your lookup inputs. No MCP installation or linked social accounts are needed.
+- [Treg](plugins/personal/skills/research/references/treg.md) adds public web, news, papers, product reviews, search trends, social posts, jobs, ads and professional lookups. Select `"provider":"treg"` to use fixed `:free` endpoints. Agents on the same Mac can share a dedicated key through the login Keychain. Set `TREG_TOKEN` to override it or to supply the key on other platforms. Treg and its providers receive your lookup inputs. No MCP installation or linked social accounts are needed.
 - Monid requires explicit selection and an existing key. It stores inputs and results in run history. The helper checks for a free price and sets `maxCost: 0`.
 - Only the [last-resort browser route](plugins/personal/skills/research/references/aside.md) needs the local Aside CLI and browser. A failed public lookup cannot launch it automatically.
 
