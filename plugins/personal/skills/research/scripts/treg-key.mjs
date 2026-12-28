@@ -12,7 +12,8 @@ function keychain({platform=process.platform,spawn=spawnSync},readPassword) {
     args.push(join(homedir,'Library','Keychains','login.keychain-db'));
     const result = spawn('/usr/bin/security',args,{
       stdio:['ignore',readPassword ? 'pipe' : 'ignore','ignore'],encoding:'utf8',env:{},
-      timeout:5000,killSignal:'SIGKILL',maxBuffer:8192
+      // macOS may ask for approval the first time security reads the password.
+      timeout:readPassword ? 60000 : 5000,killSignal:'SIGKILL',maxBuffer:8192
     });
     if (!result.error && result.status === 0) return result;
   } catch { /* A missing account or blocked process leaves Treg unconfigured. */ }
