@@ -15,14 +15,14 @@ Personal agent skills for Antigravity, Claude Code, and Codex. Research public s
 | [leaving-pr-comments](plugins/personal/skills/leaving-pr-comments/SKILL.md) | Formats comments that an agent posts on GitHub on your behalf: an attribution callout, then a direct reply that leads with the conclusion. |
 | [merge-ready](plugins/personal/skills/merge-ready/SKILL.md) | Proves a change, reviews it with `review-loop`, files the PR, follows CI and review bots, and verifies [required artifacts](#github-pr-artifacts) on the latest commit. Keeps tests that meet the repo's testing bar. Leaves merging to you. Every final handoff lists decisions by how hard they are to undo and distinguishes live tests from simulations, even when human approval is pending. |
 | [modernize](plugins/personal/skills/modernize/SKILL.md) | Brings an old PR up to date and decides whether it should still exist: recommends modernize, rework, or close, then rebases and pushes only when the PR still belongs. |
-| [research](plugins/personal/skills/research/SKILL.md) | Checks web sources, compares public discussions, and reads video transcripts. Includes readers for nine sites, with FxTwitter as the default for X posts and direct replies and Aside as a last resort. |
+| [research](plugins/personal/skills/research/SKILL.md) | Checks web sources, compares public discussions, and reads video transcripts. Uses FxTwitter for X posts and direct replies, optional Treg for specialized research, and Aside as a last resort. |
 | [review-loop](plugins/personal/skills/review-loop/SKILL.md) | Reviews changes with the latest available Claude Opus by default. When Claude writes the change, GPT reviews it to keep reviews cross-lab. You can name a different reviewer. The agent verifies findings, tracks decisions, and makes the smallest fix for each real problem. The loop runs for up to 3 rounds by default through T3 Code or the reviewer's CLI. Formerly `codex-loop`, it still triggers on "codex loop". |
 | [socratic-tutor](plugins/personal/skills/socratic-tutor/SKILL.md) | Starts a lesson when you say “teach me”. Tracks progress, revisits earlier material, and checks mastery. [Fast mode](#socratic-tutor) starts with a worked example and asks at most one question. |
 | [writing](plugins/personal/skills/writing/SKILL.md) | Drafts, rewrites, critiques, or helps unblock prose while preserving facts and voice. Uses the audience’s vocabulary, keeps caveats with their claims, and checks for repetitive phrasing across sections. The [blind evaluator](plugins/personal/skills/writing/evals/README.md) checks accuracy and usefulness separately from style. |
 
 ## Installation
 
-Plugin version **1.29.0**.
+Plugin version **1.30.0**.
 
 ### skills.sh
 
@@ -113,6 +113,7 @@ The [research helper](plugins/personal/skills/research/scripts/research.mjs) run
 
 - Keyless lookups work without Aside. When native web search is unavailable, the optional Codex CLI bridge uses an existing ChatGPT allowance for cached searches.
 - [FxTwitter](plugins/personal/skills/research/references/sources.md#fxtwitter) reads public X posts, attached Articles and direct replies by default. It sees your IP address and the post ID. The helper sends no X credentials or cookies. Use `"metadataOnly":true` to check a reply parent without passing post text to the agent. For the official X embed, select `"provider":"oembed"`.
+- [Treg](plugins/personal/skills/research/references/treg.md) adds public web, news, papers, product reviews, search trends, social posts, jobs, ads and professional lookups. Select `"provider":"treg"` with a dedicated `TREG_TOKEN` to use fixed `:free` endpoints. Treg and its providers receive your lookup inputs. No MCP installation or linked social accounts are needed.
 - Monid requires explicit selection and an existing key. It stores inputs and results in run history. The helper checks for a free price and sets `maxCost: 0`.
 - Only the [last-resort browser route](plugins/personal/skills/research/references/aside.md) needs the local Aside CLI and browser. A failed public lookup cannot launch it automatically.
 

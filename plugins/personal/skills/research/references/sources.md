@@ -16,6 +16,8 @@ Send one request at a time to the [helper](../scripts/research.mjs) as described
 
 `codex`, `parallel`, `exa` and `you` can also be pinned for any supported search, read or comments request. Generic readers frequently lack comment boundaries. A page excerpt with `commentsStatus: unstructured_or_missing` is **not a comment count**. `you` means You.com's free MCP. Quotas can be shared by IP. No keyless provider guarantees freshness, completeness, platform authorization or privacy.
 
+[Optional Treg research](treg.md) uses a separate set of site and action pairs, including professional profiles and work email. It never participates in automatic fallback.
+
 ## Find, verify, sample
 
 Use short public keywords (up to 180 characters, no URLs, secrets or `site:` operators). The site restriction is applied automatically. Start with the date range the user gave. When coverage is thin, simplify a long phrase to a couple of distinctive terms. Check publication dates on the originals. Search `limit` is 1–8, default 5. Use a full HTTPS permalink for an exact lookup. Omit tracking parameters.
@@ -78,7 +80,7 @@ The [bridge](../scripts/codex-search.mjs) checks `codex login status`, then invo
 ## Site details
 
 - **X** also supports `"provider":"oembed"` for an official [X embed](https://docs.x.com/x-for-websites/oembed-api). A trailing ellipsis can trigger `possibleTruncation`. Cached discussions can mix replies, earlier posts and recommendations. Verify each reply parent separately.
-- **LinkedIn** accepts public post links, activity/share/ugcPost URNs and job URLs. A job is read-only. No member-profile lookup or connection actions on public routes.
+- **LinkedIn** accepts public post links, activity/share/ugcPost URNs and job URLs. A job is read-only. The standard readers reject member profiles. Use the separate Treg people route only for requested professional lookups. Never initiate connections.
 - **YouTube** accepts watch, short, live, embedded and youtu.be video links. [CommentShark](https://www.commentshark.com/docs/api) returns a bounded sample with inline replies. Specifying `newest`, `oldest` or `random` pins it. [Wondel](https://mcps.wondel.ai/servers/youtube/) is an unofficial MCP and uses two calls for the first comments page. It also accepts explicit searches and video reads. Requesting a transcript language pins Wondel. Captions establish spoken content only. Cite timestamps when present.
 - **Hacker News** uses [Algolia](https://hn.algolia.com/api) for story search and the indexed comment tree. `sort:"new"` orders searches by date and `"top"` uses Algolia relevance. The [official API](https://github.com/HackerNews/API) reads individual story or comment IDs and can report a separate descendant total. `sidetrip` is an optional small tree sample with two levels and up to four children per parent.
 - **Bluesky** resolves handles and validates public post URIs and parent links to eight levels. **Mastodon** only queries mastodon.social for public context. A server can miss remote replies. **Stack Overflow** uses the Stack Exchange API for one question or answer. Comments on a question exclude answers and their comments. Honor returned `backoffSeconds` and quota.

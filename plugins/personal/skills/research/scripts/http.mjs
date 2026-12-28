@@ -41,6 +41,24 @@ const readOrigins = new Set(['https://hacker-news.firebaseio.com','https://hn.al
   'https://www.commentshark.com','https://publish.x.com']);
 const fxEndpoint = /^https:\/\/api\.fxtwitter\.com\/2\/(?:status|conversation)\/[1-9]\d{0,21}$/;
 
+export function retryAfter(headers) {
+  const header = headers?.get('retry-after')?.trim() || '';
+  const seconds = /^\d+$/.test(header) ? Number(header) : Math.ceil((Date.parse(header) - Date.now())/1000);
+  return Number.isSafeInteger(seconds) && seconds > 0 ? seconds : undefined;
+}
+
+export async function readBounded(body) {
+  const reader = body.getReader(), decoder = new TextDecoder();
+  let raw = '', bytes = 0;
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) return raw + decoder.decode();
+    bytes += value.byteLength;
+    if (bytes > 3_000_000) { await reader.cancel(); fail('oversized'); }
+    raw += decoder.decode(value, {stream:true});
+  }
+}
+
 export function connection(transport, signal) {
   async function request(url, body) {
     signal.throwIfAborted();
@@ -58,9 +76,7 @@ export function connection(transport, signal) {
     if (res.redirected || !res.ok || !res.body) {
       await res.body?.cancel();
       if ([401,402,403,429].includes(res.status)) {
-        const header = res.headers?.get('retry-after')?.trim() || '';
-        const seconds = /^\d+$/.test(header) ? Number(header) : Math.ceil((Date.parse(header) - Date.now())/1000);
-        throw new Failure(problem(String(res.status)), Number.isSafeInteger(seconds) && seconds > 0 ? seconds : undefined);
+        throw new Failure(problem(String(res.status)), retryAfter(res.headers));
       }
       fail(res.redirected ? 'unexpected_destination' : 'unavailable');
     }
@@ -68,15 +84,7 @@ export function connection(transport, signal) {
       await res.body.cancel();
       fail('unreadable_response');
     }
-    const reader = res.body.getReader(), decoder = new TextDecoder();
-    let raw = '', bytes = 0;
-    for (;;) {
-      const { value, done } = await reader.read();
-      if (done) return raw + decoder.decode();
-      bytes += value.byteLength;
-      if (bytes > 3_000_000) { await reader.cancel(); fail('oversized'); }
-      raw += decoder.decode(value, {stream:true});
-    }
+    return readBounded(res.body);
   }
 
   async function get(url) {
