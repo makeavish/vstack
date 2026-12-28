@@ -33,7 +33,7 @@ function sandbox(...responses) {
 
 test('the full set of documented examples validates offline, including every browser recipe',async()=>{
   const fake=sandbox();
-  for (const name of ['SKILL.md','references/sources.md','references/aside.md']) {
+  for (const name of ['SKILL.md','references/sources.md','references/aside.md','references/treg.md']) {
     const doc=readFileSync(new URL('../'+name,import.meta.url),'utf8');
     const snippets=doc.split('\n').filter(line=>line.startsWith('{'));
     assert.ok(snippets.length);
