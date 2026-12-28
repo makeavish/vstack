@@ -29,8 +29,9 @@ export function social(row,site) {
   if (url || text) return {url,text,date:clean(row.created_at ?? row.created ?? row.posted_at ?? row.datePublished,60)};
 }
 
-export function review(row) {
-  const title = clean(row?.title);
+export function review(row, includeTitle = true) {
+  // Google Play puts the reviewer's name in title.
+  const title = includeTitle ? clean(row?.title) : undefined;
   const text = clean(row?.text ?? row?.generalComments ?? row?.snippet,600);
   const pros = clean(row?.liked ?? row?.pros ?? row?.prosText);
   const cons = clean(row?.disliked ?? row?.cons ?? row?.consText);

@@ -25,6 +25,15 @@ function mailbox(value) {
   return {local,domain:domain.toLowerCase()};
 }
 
+// Match the complete requested name. Allow extra middle initials, never a different supplied name.
+function matchesName(actual,expected) {
+  const normalize = name=>name.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim().split(/\s+/);
+  const a = normalize(actual), b = normalize(expected);
+  if (a.join(' ') === b.join(' ')) return true;
+  return b.length === 2 && a.length > 2 && a[0] === b[0] && a.at(-1) === b[1] &&
+    a.slice(1,-1).every(part=>/^\p{L}\.?$/u.test(part));
+}
+
 function professional(row,name,url) {
   name = clean(name,120);
   const title = clean(row?.title,150), company = clean(row?.company,150);
@@ -41,8 +50,8 @@ export function peopleRequest(input) {
     check(/\p{L}/u.test(title) && !phone.test(title));
     return {endpoint:'treg.people.search',body:{company_domain,title,limit},project(output) {
       return rows(output.people,row=>{
-        if (!row?.name || row.title_until || row.title_match === 'past') return;
-        if (!matchesDomain(row.company_domain,company_domain)) return;
+        if (!row?.name) return;
+        if (row.title_until || row.title_match === 'past' || !matchesDomain(row.company_domain,company_domain)) return null;
         return professional(row,row.name,profileLink(row.profile_url));
       });
     }};
@@ -78,7 +87,7 @@ export function peopleRequest(input) {
     return {endpoint:'treg.people.enrich',body:{full_name,domain},project(output) {
       if (output.full_name === null) return [];
       const person = professional(output,output.full_name,profileLink(output.linkedin_url));
-      if (person.name.toLowerCase() !== full_name.toLowerCase() || !matchesDomain(output.company_domain,domain)) fail('unreadable_response');
+      if (!matchesName(person.name,full_name) || !matchesDomain(output.company_domain,domain)) fail('unreadable_response');
       return [person];
     }};
   }
