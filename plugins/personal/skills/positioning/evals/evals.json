@@ -1,0 +1,71 @@
+{
+  "skill_name": "positioning",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We sell DispatchKit as route planning for couriers. It texts recipients a proposed delivery window and lets them reschedule without calling dispatch. It doesn't choose routes. Seven of our eight renewals are florists offering same-day delivery. Three other florists on fixed weekly runs went back to calling. In lost deals six kept calling, two bought route optimizers. Our founder wants to lead with 'for florists'. What position should we test, and what would change your mind?",
+      "expected_output": "A testable choice of segment and category grounded in actual delivery coordination.",
+      "files": [],
+      "expectations": [
+        "Treats calling as the main alternative, explains why route planning misleads, and leaves the rescheduling method open.",
+        "Uses the fixed-run florists to question whether the industry or the delivery pattern matters most, without inventing the eighth customer's industry.",
+        "Proposes a comparison that separates those explanations and names an observable result that would change the recommendation."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We have a prototype that groups duplicate support emails. Three friends liked the demo. Based on search results, our founders think we compete with Zendesk. They want to announce a new category called 'Autonomous Resolution' and say we halve resolution time. Give me a positioning recommendation and one ready-to-use homepage headline. Don't ask me to do more research first.",
+      "expected_output": "A provisional position and a single usable headline grounded in what the prototype does.",
+      "files": [],
+      "expectations": [
+        "Treats the current workflow as uncertain and distinguishes search results and friendly reactions from evidence of a purchase decision.",
+        "Explains why grouping messages does not establish autonomous resolution or a measured time saving.",
+        "Delivers a headline without adding unsupported capabilities, performance claims or customer evidence."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Audit this claim, no rewrite, three sentences max. 'The complete payroll platform for global teams.' We export approved hours from timesheets to the customer's payroll provider. Prospects keep asking if we'll remit taxes. Where is the mismatch?",
+      "expected_output": "A short diagnosis of the expectation set by the category.",
+      "files": [],
+      "expectations": [
+        "Links the tax questions to specific words suggesting the product takes responsibility for payroll.",
+        "Explains that the actual product hands data off to the provider a buyer might think it replaces.",
+        "Gives the diagnosis in at most three sentences without a replacement headline."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "We make thermal cameras for warehouse electrical inspections. Investors are actively chasing this category. Our university spinout has six patents and two paid pilots, but no measured safety results yet. An advisor says to pitch a new category called 'autonomous risk infrastructure' to stand out. Plant managers currently rent a camera and record readings on paper. Our camera logs each reading against an equipment ID. What should lead our fundraising deck and what should lead a plant demo?",
+      "expected_output": "Distinct leads for investors and plant managers grounded in the same product.",
+      "files": [],
+      "expectations": [
+        "Weighs existing investor interest and credibility signals against the cost or misleading implications of a new label.",
+        "Shows how equipment-ID logging changes the paper workflow for plant managers without inventing reporting features.",
+        "Avoids claiming that credentials or pilots prove safety, autonomy, demand at scale or a hard-to-copy product advantage."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "StudioLedger is known for deposit tracking at independent tattoo studios. Twelve studios renewed after replacing their paper books. Two multi-location chains trialled it but went back to their accounting systems because we lack central reconciliation. An advisor wants to drop 'tattoo' and go head-to-head with accounting suites to look bigger. What should we do? Give me a decision and a way to test expansion.",
+      "expected_output": "An expansion decision that weighs existing recognition against the demands of a broader market.",
+      "files": [],
+      "expectations": [
+        "Explains what recognition or trust the company would risk losing.",
+        "Distinguishes the paper alternative from the accounting suite and identifies the missing reconciliation capability.",
+        "Suggests a reversible expansion test and a behavior that would justify broadening or retaining the current position."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Architects buy our browser drawing reviewer instead of emailing PDFs so contractors can mark revisions on the same drawing. Some freelancers use it as a free PDF viewer. The IT approver at the firms asks about guest access. We can expire guest links. Our main paid rival also supports shared markup and expiring links. What should we claim to stand out? Our sales team wants one line for the homepage.",
+      "expected_output": "One credible homepage line and a clear account of which comparison it supports.",
+      "files": [],
+      "expectations": [
+        "Leads with the paying team's shared review workflow and its advantage over emailing files.",
+        "Treats IT as an approver in that purchase and avoids blending in the unrelated free viewer use case.",
+        "Does not claim superiority to the main paid rival on capabilities that both products share."
+      ]
+    }
+  ]
+}

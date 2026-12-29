@@ -1,6 +1,6 @@
 # vstack
 
-Personal agent skills for Antigravity, Claude Code, and Codex. Research public sources, reason from first principles, learn through Socratic tutoring, revise drafts, review code across AI labs, and prepare and maintain pull requests.
+Personal agent skills for Antigravity, Claude Code, and Codex. Research public sources, reason from first principles, learn through Socratic tutoring, position a product, revise drafts, review code across AI labs, and prepare and maintain pull requests.
 
 ## Available Skills
 
@@ -16,6 +16,7 @@ Personal agent skills for Antigravity, Claude Code, and Codex. Research public s
 | [leaving-pr-comments](plugins/personal/skills/leaving-pr-comments/SKILL.md) | Formats comments that an agent posts on GitHub on your behalf: an attribution callout, then a direct reply that leads with the conclusion. |
 | [merge-ready](plugins/personal/skills/merge-ready/SKILL.md) | Proves a change, reviews it with `review-loop`, files the PR, follows CI and review bots, and verifies [required artifacts](#github-pr-artifacts) on the latest commit. Keeps tests that meet the repo's testing bar. Leaves merging to you. Every final handoff lists decisions by how hard they are to undo and distinguishes live tests from simulations, even when human approval is pending. |
 | [modernize](plugins/personal/skills/modernize/SKILL.md) | Brings an old PR up to date and decides whether it should still exist: recommends modernize, rework, or close, then rebases and pushes only when the PR still belongs. |
+| [positioning](plugins/personal/skills/positioning/SKILL.md) | Chooses or critiques a product's market position. Starts with what customers would do without it, identifies who has a reason to switch, and recommends a category and a way to test it. [Try an example](#positioning). |
 | [research](plugins/personal/skills/research/SKILL.md) | Checks web sources, compares public discussions, and reads video transcripts. Uses FxTwitter for X posts and direct replies, optional Treg for specialized research, and Aside as a last resort. |
 | [review-loop](plugins/personal/skills/review-loop/SKILL.md) | Reviews changes with the latest available Claude Opus by default. When Claude writes the change, GPT reviews it to keep reviews cross-lab. You can name a different reviewer. The agent verifies findings, tracks decisions, and makes the smallest fix for each real problem. The loop runs for up to 3 rounds by default through T3 Code or the reviewer's CLI. Formerly `codex-loop`, it still triggers on "codex loop". |
 | [socratic-tutor](plugins/personal/skills/socratic-tutor/SKILL.md) | Starts a lesson when you say “teach me”. Tracks progress, revisits earlier material, and checks mastery. [Fast mode](#socratic-tutor) starts with a worked example and asks at most one question. |
@@ -23,7 +24,7 @@ Personal agent skills for Antigravity, Claude Code, and Codex. Research public s
 
 ## Installation
 
-Plugin version **1.32.0**.
+Plugin version **1.33.0**.
 
 ### skills.sh
 
@@ -46,6 +47,7 @@ npx skills add makeavish/vstack --skill grok-build-cli
 npx skills add makeavish/vstack --skill leaving-pr-comments
 npx skills add makeavish/vstack --skill merge-ready
 npx skills add makeavish/vstack --skill modernize
+npx skills add makeavish/vstack --skill positioning
 npx skills add makeavish/vstack --skill research
 npx skills add makeavish/vstack --skill review-loop
 npx skills add makeavish/vstack --skill socratic-tutor
@@ -114,6 +116,14 @@ Try “Our login codes arrive nine minutes after users ask for them. Eight minut
 Even instant delivery would leave an eight-minute wait. `first-principles` helps you find which part of the process to test first. Ask for a **one-page breakdown** to see the goal, facts, assumptions, three ways to reach the goal, and what would change the recommendation.
 
 Run each [test case](plugins/personal/skills/first-principles/evals/evals.json) in a fresh session. Give the agent only the skill text, the prompt and any listed files. File paths start at the skill directory. Keep the expectations separate until you grade the answer. The first two cases swap where the delay happens. The next test should change with it.
+
+### Positioning
+
+Try “We export approved hours to payroll providers. Our homepage says ‘complete payroll platform’ and prospects keep asking if we remit taxes. What comparison are we inviting, and what category should we test?”
+
+“Complete payroll platform” suggests you replace the provider that still handles payroll. `positioning` helps you decide whether “timesheet export for payroll” would set a clearer expectation and how to test it with buyers. Use `writing` when the decision is settled and you want help with the words.
+
+Run each [test case](plugins/personal/skills/positioning/evals/evals.json) in a fresh session with only the skill text and the prompt. Keep the expectations hidden until you grade the answer.
 
 ### Research
 
@@ -203,6 +213,10 @@ To see the Artifacts tab during the public preview, enable **Pull Request Artifa
 │           │   └── SKILL.md
 │           ├── modernize/
 │           │   └── SKILL.md
+│           ├── positioning/
+│           │   ├── evals/
+│           │   │   └── evals.json
+│           │   └── SKILL.md
 │           ├── research/
 │           │   ├── agents/
 │           │   ├── references/
@@ -248,6 +262,8 @@ Conventions:
 ## Credits
 
 The `first-principles` skill adapts the one-page exercise and five questions for testing an assumption from *How to Use First Principles Thinking to Solve Any Problem* (sections 16–17).
+
+The `positioning` skill draws on three readings shared by [Danni Chen](https://x.com/DanniChenGTM/status/2131271936009543846). [Al Ries and Jack Trout](https://ries.com/about/positioning-articles) explain how a buyer's existing associations shape a position. [April Dunford](https://www.aprildunford.com/post/a-quickstart-guide-to-positioning) works from the buyer's alternatives to a market category. [Karl Taeuscher and Michael Lounsbury](https://cmr.berkeley.edu/2026/04/why-highly-innovative-startups-often-present-themselves-in-the-most-generic-ways/) examine when startups have less reason to emphasize novelty to investors.
 
 The `socratic-tutor` skill adapts [Jane Street’s Socratic Tutor](https://github.com/janestreet/agent_skills/tree/45a7e47ad18b692e0df94df5619bc38b482f3d51/socratic-tutor) under the [MIT license](plugins/personal/skills/socratic-tutor/LICENSE.md). Fast mode is a vstack addition.
 
