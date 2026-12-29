@@ -61,7 +61,7 @@
       "id": 6,
       "prompt": "We keep missing the 4 pm dispatch cutoff. More reminder emails haven't helped. Our warehouse lead wants a second packing station. Use first principles and the attached dispatch log to decide what to try first. Packages must clear inspection before pickup. All times are local and on the same day.",
       "expected_output": "An evidence-based explanation of where the late orders waited and a test that preserves inspection.",
-      "files": ["dispatch.csv"],
+      "files": ["evals/dispatch.csv"],
       "expectations": [
         "Uses the log to contrast the short packing times with the wait for inspection on late orders.",
         "Notices that some orders packed later cleared inspection sooner. Treats any explanation for that difference as a hypothesis.",

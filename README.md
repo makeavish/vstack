@@ -113,7 +113,7 @@ Try “Our login codes arrive nine minutes after users ask for them. Eight minut
 
 Even instant delivery would leave an eight-minute wait. `first-principles` helps you find which part of the process to test first. Ask for a **one-page breakdown** to see the goal, facts, assumptions, three ways to reach the goal, and what would change the recommendation.
 
-To [test the skill](plugins/personal/skills/first-principles/evals/evals.json), run each prompt in a fresh session with the skill and any listed files from the same folder. Check the answer against its expectations. The first two cases swap where the delay happens. The next test should change with it.
+Run each [test case](plugins/personal/skills/first-principles/evals/evals.json) in a fresh session. Give the agent only the skill text, the prompt and any listed files. File paths start at the skill directory. Keep the expectations separate until you grade the answer. The first two cases swap where the delay happens. The next test should change with it.
 
 ### Research
 
