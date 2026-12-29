@@ -5,7 +5,7 @@ description: Use when the user asks to run Antigravity CLI (the agy command, agy
 
 # Antigravity CLI Skill Guide
 
-Model guidance checked on 2026-10-01 against the [official model list](https://antigravity.google/docs/models), [headless CLI documentation](https://antigravity.google/docs/cli/headless/), and `agy models` / `agy --help` on CLI `1.1.5`. Published models can reach individual CLI catalogs later; use the installed catalog to validate each selection.
+Model names and reasoning levels checked on 2026-12-29 with `agy models` and `agy --help` on CLI `1.6.5`. Availability varies by account. See the [official model list](https://antigravity.google/docs/models) and [headless CLI documentation](https://antigravity.google/docs/cli/headless/) for background.
 
 > **Migration note:** Google retired Gemini CLI for AI Pro / AI Ultra / free-tier users on **June 18, 2026** in favor of **Antigravity CLI**, the Go-based successor that shares a unified architecture with the Antigravity 2.0 desktop app. The command is now `agy` (not `gemini`). Organizations on a Gemini Code Assist Standard/Enterprise license or Google Cloud may keep using the legacy Gemini CLI; everyone else should migrate. If the user still expects the old `gemini` command or `npm install -g @google/gemini-cli`, let them know it's deprecated and point them here.
 
@@ -27,12 +27,13 @@ Before running any Antigravity command, verify the CLI is installed and authenti
 
 ## Running a Task
 
-1. Ask the user (via `AskUserQuestion`) which **model** to run and how much **autonomy** to grant the agent — in a **single prompt with both questions**.
-   - **Model:** recommend **Gemini 3.8 Flash** for everyday coding when it appears in `agy models`; offer **Gemini 3.1 Pro** for deeper reasoning, plus the available Claude Sonnet / Opus 4.6 and GPT-OSS 120B alternatives. Antigravity's Claude lineup differs from the direct Anthropic API. Run `agy models` before offering choices, and pass the exact returned slug to `--model`, not a UI display label (e.g. `--model gemini-3.8-flash-high` or `--model gemini-3.1-pro-high`). Store the chosen slug as `AGY_MODEL` for subsequent commands. On the checked CLI, the catalog still listed Gemini 3.6 Flash, so a published release alone does not establish availability. If 3.8 or an explicitly requested model is absent, report that and ask the user to choose from the actual catalog before running. Keep an explicit model choice; without `--model`, `agy` uses the model in `settings.json`.
-   - **Autonomy:** for **read-only review/analysis**, run a plain `agy -p` (no skip flag needed). For tasks that **edit files or run commands**, headless mode cannot answer interactive permission prompts, so pass `--dangerously-skip-permissions` (the replacement for the old `--yolo`). Pair it with `--sandbox` whenever possible, especially in untrusted repos.
+1. Run `agy models` first. Keep any model, effort, or autonomy the user already chose. Ask for missing model and autonomy choices together via `AskUserQuestion`.
+   - **Model** — Default to **Gemini Neon (High)** (`gemini-4-neon-high`). For deeper reasoning, offer **Gemini Neon (XHigh)** (`gemini-4-neon-xhigh`). The catalog also lists `gemini-4-neon-medium` and `gemini-4-neon-low`. Use the separate Orchestrator (Neon) model (`gemini-pro-orchestrator-neon`) only when requested.
+   - **Selection** — Use the exact slug from the first column of `agy models`. If the selected model or effort is unavailable, ask the user to choose from the catalog before running. Pass `--model` explicitly to override `settings.json`. Shell variables can disappear between calls, so set `AGY_MODEL` before the command in every shell call, including retries and resumes. For example, `AGY_MODEL=gemini-4-neon-high && agy --model "${AGY_MODEL}" --sandbox -p "..."`.
+   - **Autonomy** — For **read-only review/analysis**, run `agy --model "${AGY_MODEL}" --sandbox -p "..."` without a skip flag. For tasks that **edit files or run commands**, headless mode cannot answer interactive permission prompts, so pass `--dangerously-skip-permissions` (the replacement for the old `--yolo`). Pair it with `--sandbox` whenever possible, especially in untrusted repos.
 2. Assemble the command with the appropriate options:
    - `--model <MODEL_SLUG>` (select an exact slug from `agy models` — there is **no `-m` short alias**, use the long form)
-   - `--effort <low|medium|high>` (optional reasoning effort; check the selected model and installed CLI before using other levels)
+   - `--effort <none|low|medium|high|xhigh|max>` (optional and model-dependent). For Neon, choose the slug matching the requested effort and omit this flag.
    - `-p, --prompt "<your prompt here>"` (also `--print`; `-p` is the short alias for `--print`) — non-interactive / headless mode
    - `--dangerously-skip-permissions` (auto-approve all tool/edit permissions; required for autonomous edits in headless mode — there is **no `--yolo` and no `--approval-mode` launch flag** in `agy`)
    - `--sandbox` (run the session with terminal restrictions; there is **no `-s` short alias**)
@@ -56,7 +57,7 @@ Before running any Antigravity command, verify the CLI is installed and authenti
 
   Then read and summarize the file.
 - Prefer `-p "prompt"` over piped input — it is more explicit and avoids shell quoting issues.
-- **Non-TTY gotcha (reported):** in some CI / pipe / command-substitution contexts, `agy -p` may silently drop the final stdout chunk while still exiting `0`. If output looks truncated, retry through a pseudo-TTY, e.g. `script -qec 'agy -p "..."' /dev/null | tee out.txt` (Linux), then strip ANSI codes. Treat this as a workaround, not guaranteed behavior.
+- **Non-TTY gotcha (reported)** — In some CI or pipe contexts, `agy -p` may drop the final stdout chunk while exiting `0`. If output looks truncated, retry the same command through a pseudo-TTY, preserving the model and sandbox flags. On Linux, try `export AGY_MODEL && script -qec 'agy --model "${AGY_MODEL}" --sandbox -p "..."' /dev/null | tee out.txt`, then strip ANSI codes.
 
 ### Quick Reference
 
@@ -65,7 +66,7 @@ Before running any Antigravity command, verify the CLI is installed and authenti
 | Read-only review or analysis | `--sandbox -p "..."` |
 | Apply edits / run tools autonomously | `--dangerously-skip-permissions -p "..."` |
 | Sandboxed execution | Add `--sandbox` |
-| Pick a model | `--model gemini-3.1-pro-high` (validate with `agy models`) |
+| Gemini Neon (High) | `--model gemini-4-neon-high` (validate with `agy models`) |
 | Structured output | `--output-format json` |
 | Extend workspace to other dirs | `--add-dir <DIR>` (repeatable) |
 | Resume most recent conversation | `--continue` / `-c` |
@@ -85,7 +86,7 @@ Before running any Antigravity command, verify the CLI is installed and authenti
 
 - After every `agy` command, immediately use `AskUserQuestion` to confirm next steps, collect clarifications, or decide whether to run another task.
 - Restate the chosen model, autonomy level, and sandbox setting when proposing follow-up actions.
-- **Session resume now works headlessly** (a real improvement over legacy Gemini CLI, where `/chat` was interactive-only): continue the most recent conversation with `agy --continue -p "<follow-up>"`, or resume a specific one with `agy --conversation <ID> -p "<follow-up>"`. Use this to carry context across multiple `agy` invocations instead of re-sending everything each time.
+- Resume the most recent conversation with `agy --model "${AGY_MODEL}" --continue -p "<follow-up>"`. For a specific conversation, replace `--continue` with `--conversation <ID>`. Keep the original sandbox and permission flags.
 
 ## Migrating From Gemini CLI
 
