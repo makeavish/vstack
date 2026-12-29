@@ -102,7 +102,9 @@ from the matching skill:
 - Anthropic: `claude-cli` (`claude -p --permission-mode manual --model opus`
   by default). Replace `opus` with the requested model or, if the alias lags,
   the latest available Opus ID.
-- Google: `antigravity-cli` (`agy --sandbox -p`)
+- Google: `antigravity-cli` (`agy --model "${AGY_MODEL}" --sandbox -p`).
+  In each shell call, set `AGY_MODEL` in a separate statement before running
+  `agy`. Use the exact slug from `agy models` for the selected reviewer and effort.
 - xAI: `grok-build-cli` (`grok --sandbox read-only -p`)
 
 Skip that skill's setup and follow-up questions; the choices above and this
