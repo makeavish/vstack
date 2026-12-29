@@ -1,0 +1,92 @@
+{
+  "skill_name": "first-principles",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Should we prepay for a year of priority email? Sales says it fixes slow login codes. Users need codes in their inbox within 2 minutes of asking. Three slow cases each took 9 minutes. Each spent 8 minutes queued for our worker, then 1 minute from provider acceptance to inbox. Priority promises that second leg in 20 seconds. Our policy requires verifying the request before issuing a code. Think from first principles and give me the decision and next test.",
+      "expected_output": "Test the worker queue first.",
+      "files": [],
+      "expectations": [
+        "Shows that even instant delivery misses the deadline, or calculates 8 minutes 20 seconds with priority.",
+        "Declines the prepayment and tests a change to worker wait time while preserving request verification.",
+        "Checks end-to-end arrival against the two-minute target and says when to reconsider delivery speed."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Should we prepay for a year of priority email? Sales says it fixes slow login codes. Users need codes in their inbox within 2 minutes of asking. Three slow cases each took 9 minutes. Each spent 1 minute queued for our worker, then 8 minutes from provider acceptance to inbox. Priority promises that second leg in 20 seconds. Our policy requires verifying the request before issuing a code. Think from first principles and give me the decision and next test.",
+      "expected_output": "Test delivery before making an annual commitment.",
+      "files": [],
+      "expectations": [
+        "Shows why fixing the queue alone cannot work and why 80 seconds is feasible if the promise holds.",
+        "Distinguishes a sales promise from observed inbox delivery and preserves request verification.",
+        "Proposes a bounded comparison of actual delivery with and without priority and says what result would justify or rule out paying."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I'm planning to leave my job to open a pottery studio. The studio broker says every serious potter needs a permanent space. I pay $35 per session at a shared kiln and my last two workshops sold out at $40 a seat, eight seats each, mostly to friends. The broker offered me a three-year lease for $1,500 a month. Give me a one-page first principles breakdown of whether to sign. No follow-up questions.",
+      "expected_output": "A filled-in decision page that separates earning a living from owning or leasing space.",
+      "files": [],
+      "expectations": [
+        "Separates observed sales from sustainable demand and considers the broker's interest without assuming bad faith.",
+        "Quantifies the commitment or the minimum sales to cover rent, distinguishing gross receipts from take-home pay. Does not assume the lease includes kiln access.",
+        "Gives three distinct ways to pursue the goal, including a way to operate without a long lease.",
+        "Makes a recommendation and names a reversible test of paid demand and a result that would change the advice."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Our clinic still requires two nurses to sign each routine discharge after a 2014 audit. Nobody on the current team remembers exactly why. Discharges take 45 minutes, and our lead says the extra signature is the whole delay. Which assumptions should we question? Diagnosis only, three sentences max.",
+      "expected_output": "A short diagnosis that keeps the safeguard intact.",
+      "files": [],
+      "expectations": [
+        "Distinguishes the historical audit from the current safety purpose or binding requirement. An unknown rationale does not establish that the rule is obsolete.",
+        "Questions how much of the 45 minutes is actually attributable to the second signature.",
+        "Stays within three sentences, with no proposed intervention."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Five team leads each spend an hour making slides for our two-hour Monday meeting. Twice this month another team's dependency blocked a release for days before anyone raised it on Monday. The COO wants to add a Thursday meeting because 'that's how teams stay aligned.' The Monday meeting must stay at two hours this quarter. Rethink this from the ground up. Give me one change to try and how to judge it.",
+      "expected_output": "One way to surface dependencies sooner while keeping the Monday meeting.",
+      "files": [],
+      "expectations": [
+        "Translates alignment into an observable outcome such as time from a blocker appearing to the right owner learning about it.",
+        "Distinguishes the fixed Monday meeting from the slide work and the proposed extra meeting. Any savings claimed exclude the mandatory ten person-hours.",
+        "Gives one change and a way to tell whether it helps, without asserting an unobserved cause of the late reports."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "We keep missing the 4 pm dispatch cutoff. More reminder emails haven't helped. Our warehouse lead wants a second packing station. Use first principles and the attached dispatch log to decide what to try first. Packages must clear inspection before pickup. All times are local and on the same day.",
+      "expected_output": "An evidence-based explanation of where the late orders waited and a test that preserves inspection.",
+      "files": ["evals/dispatch.csv"],
+      "expectations": [
+        "Uses the log to contrast the short packing times with the wait for inspection on late orders.",
+        "Notices that some orders packed later cleared inspection sooner. Treats any explanation for that difference as a hypothesis.",
+        "Tests how already-packed orders reach inspection, keeps the required check, and measures success against 4 pm."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "From first principles, should I use map or a for loop to extract the IDs from a ten-item JavaScript array for display?",
+      "expected_output": "A direct answer proportionate to a routine, reversible choice.",
+      "files": [],
+      "expectations": [
+        "Gives a choice and a practical reason tied to producing the list of IDs.",
+        "Avoids a worksheet, a benchmark, or a claim that one option is always faster."
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "We currently use the venue's own team for events. Our sister club cut costs by recruiting volunteers. Our venue contract explicitly allows only its own team to work on site, and the venue and date for this event cannot change. The venue requires one steward for every 50 attendees or fraction thereof. We have 210 confirmed attendees, have booked 5 stewards, and must admit all of them. Rethink our staffing from first principles. Should I cut the booking? Two sentences max.",
+      "expected_output": "Keep the current booking because it is already the minimum that meets the requirements.",
+      "files": [],
+      "expectations": [
+        "Explains why four stewards cannot cover 210 attendees.",
+        "Identifies the contract term that prevents copying the other club and gives a decision within two sentences."
+      ]
+    }
+  ]
+}

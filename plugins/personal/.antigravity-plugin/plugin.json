@@ -2,8 +2,8 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "personal",
   "displayName": "vstack",
-  "version": "1.31.0",
-  "description": "Research public sources, learn through Socratic questions, revise drafts, review code across AI models, and prepare pull requests.",
+  "version": "1.32.0",
+  "description": "Research public sources, reason from first principles, learn through Socratic questions, revise drafts, review code across AI models, and prepare pull requests.",
   "author": {
     "name": "makeavish",
     "url": "https://github.com/makeavish"
