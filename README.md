@@ -1,6 +1,6 @@
 # vstack
 
-Personal agent skills for Antigravity, Claude Code, and Codex. Research public sources, learn through Socratic tutoring, revise drafts, review code across AI labs, and prepare and maintain pull requests.
+Personal agent skills for Antigravity, Claude Code, and Codex. Research public sources, reason from first principles, learn through Socratic tutoring, revise drafts, review code across AI labs, and prepare and maintain pull requests.
 
 ## Available Skills
 
@@ -11,6 +11,7 @@ Personal agent skills for Antigravity, Claude Code, and Codex. Research public s
 | [codex](plugins/personal/skills/codex/SKILL.md) | Runs Codex CLI for code analysis, refactoring, and editing. Defaults to GPT-6.3 Astra (`gpt-6.3-astra`). You can choose another model, sandbox mode, reasoning effort, and fast mode. |
 | [council](plugins/personal/skills/council/SKILL.md) | Reviews code, designs, documents, or ideas with three models from three other AI labs. The agent checks disputed claims against evidence and explains each round’s changes, declined suggestions, and open questions. Uses the `review-loop` budget. Only code reviews get scores out of 10. Runs only on request because each round pays for three flagship models and sends the work to three vendors. |
 | [file-pr](plugins/personal/skills/file-pr/SKILL.md) | Files a short PR that leads with the problem, summarizes verification, and credits the model and harness. Requires a [GitHub PR artifact](#github-pr-artifacts) for larger changes. Publishes visual diffs, performance reports, and code tours in Markdown or interactive HTML. Can update an artifact on an existing PR. Falls back to REST when GitHub's GraphQL rate limit is exhausted. |
+| [first-principles](plugins/personal/skills/first-principles/SKILL.md) | Rethinks a decision when the usual fixes fail or a requirement deserves a second look. Separates facts from assumptions, finds other ways to reach the goal, and proposes a small test before you commit. [Try an example](#first-principles). |
 | [grok-build-cli](plugins/personal/skills/grok-build-cli/SKILL.md) | General-purpose Grok Build CLI runner (`grok`, `grok -p`; formerly Cursor CLI) — code analysis, reviews, planning, refactoring, and automated editing with account-specific model discovery, read-only sandboxing, permissions, structured output, and session resume. Suggests Composer, Muse, and Grok models; defaults to Composer. Covers upgrading from the legacy Cursor CLI. |
 | [leaving-pr-comments](plugins/personal/skills/leaving-pr-comments/SKILL.md) | Formats comments that an agent posts on GitHub on your behalf: an attribution callout, then a direct reply that leads with the conclusion. |
 | [merge-ready](plugins/personal/skills/merge-ready/SKILL.md) | Proves a change, reviews it with `review-loop`, files the PR, follows CI and review bots, and verifies [required artifacts](#github-pr-artifacts) on the latest commit. Keeps tests that meet the repo's testing bar. Leaves merging to you. Every final handoff lists decisions by how hard they are to undo and distinguishes live tests from simulations, even when human approval is pending. |
@@ -22,7 +23,7 @@ Personal agent skills for Antigravity, Claude Code, and Codex. Research public s
 
 ## Installation
 
-Plugin version **1.31.0**.
+Plugin version **1.32.0**.
 
 ### skills.sh
 
@@ -40,6 +41,7 @@ npx skills add makeavish/vstack --skill claude-cli
 npx skills add makeavish/vstack --skill codex
 npx skills add makeavish/vstack --skill council
 npx skills add makeavish/vstack --skill file-pr
+npx skills add makeavish/vstack --skill first-principles
 npx skills add makeavish/vstack --skill grok-build-cli
 npx skills add makeavish/vstack --skill leaving-pr-comments
 npx skills add makeavish/vstack --skill merge-ready
@@ -104,6 +106,14 @@ Add this repository as a Codex plugin marketplace, then install the plugin:
 codex plugin marketplace add makeavish/vstack
 codex plugin add personal@makeavish-skills
 ```
+
+### First principles
+
+Try “Our login codes arrive nine minutes after users ask for them. Eight minutes go by before our worker sends the email. We need codes to arrive within two minutes. From first principles, should we pay for priority delivery?”
+
+Even instant delivery would leave an eight-minute wait. `first-principles` helps you find which part of the process to test first. Ask for a **one-page breakdown** to see the goal, facts, assumptions, three ways to reach the goal, and what would change the recommendation.
+
+To [test the skill](plugins/personal/skills/first-principles/evals/evals.json), run each prompt in a fresh session with the skill and any listed files from the same folder. Check the answer against its expectations. The first two cases swap where the delay happens. The next test should change with it.
 
 ### Research
 
@@ -180,6 +190,11 @@ To see the Artifacts tab during the public preview, enable **Pull Request Artifa
 │           │   └── SKILL.md
 │           ├── file-pr/
 │           │   └── SKILL.md
+│           ├── first-principles/
+│           │   ├── evals/
+│           │   │   ├── dispatch.csv
+│           │   │   └── evals.json
+│           │   └── SKILL.md
 │           ├── grok-build-cli/
 │           │   └── SKILL.md
 │           ├── leaving-pr-comments/
@@ -231,6 +246,8 @@ Conventions:
 - Move reference material into `references/` subdirectory when the SKILL.md gets large
 
 ## Credits
+
+The `first-principles` skill adapts the one-page exercise and five questions for testing an assumption from *How to Use First Principles Thinking to Solve Any Problem* (sections 16–17).
 
 The `socratic-tutor` skill adapts [Jane Street’s Socratic Tutor](https://github.com/janestreet/agent_skills/tree/45a7e47ad18b692e0df94df5619bc38b482f3d51/socratic-tutor) under the [MIT license](plugins/personal/skills/socratic-tutor/LICENSE.md). Fast mode is a vstack addition.
 
